@@ -1,7 +1,6 @@
 // Serves public/ on http://localhost:4321 the way Cloudflare Pages would, so the headers can be checked before a
 // deploy: _headers rules apply in file order, a header set twice is comma-joined, "! Name" detaches what earlier
-// rules set, _redirects is honoured, a missing page gets 404.html with status 404, and /download/<file> runs the
-// Pages Function in functions/download/. Node builtins only.
+// rules set, _redirects is honoured, and a missing page gets 404.html with status 404. Node builtins only.
 
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -55,22 +54,14 @@ export function headersFor(rules, path) {
   return Object.fromEntries(set.values());
 }
 
-const download = await import(new URL("./functions/download/[file].js", import.meta.url));
 const rules = parseHeaders(readFileSync(join(OUT, "_headers"), "utf8"));
 const redirects = readFileSync(join(OUT, "_redirects"), "utf8")
   .split("\n")
   .filter((l) => l.trim() && !l.startsWith("#"))
   .map((l) => l.trim().split(/\s+/));
 
-createServer(async (req, res) => {
+createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  const fn = path.match(/^\/download\/([^/]+)$/);
-  if (fn) {
-    // As on Pages, _headers does not apply to a Function's response.
-    const r = await download.onRequestGet({ params: { file: fn[1] } });
-    res.writeHead(r.status, Object.fromEntries(r.headers));
-    return res.end(await r.text());
-  }
   const redirect = redirects.find(([from]) => from === path);
   if (redirect) {
     res.writeHead(Number(redirect[2] || 302), { Location: redirect[1] });
