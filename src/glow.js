@@ -1,6 +1,6 @@
 // Lights the background grid around the pointer. Decoration only: without this script the grid is simply unlit.
 // Writes --mx/--my through the CSSOM, which the CSP's style-src 'self' allows (it blocks style attributes only).
-if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+if (matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
   const hosts = [...document.querySelectorAll("[data-glow]")];
   let x = 0;
   let y = 0;

@@ -766,8 +766,8 @@ h3 {
 }
 
 /* ---- Scenes: features and team vaults as pinned scroll scenes ----------------------------------
-   Without scroll-driven animation (and as the base) the scenes are a plain stacked list. Where it is supported,
-   the track is tall, the stage sticks to the viewport, and scrolling the track plays one scene at a time. */
+   Without scroll-driven animation, under reduced motion, and as the base, the scenes are a plain stacked list.
+   Otherwise the track is tall, the stage sticks to the viewport, and scrolling the track plays one scene at a time. */
 
 .scenes {
   --n: 6;
@@ -839,6 +839,7 @@ h3 {
 .scene:nth-child(6), .scene-stops li:nth-child(6), .scene-mark:nth-child(6) { --i: 5; }
 
 @supports (animation-timeline: view()) {
+@media (prefers-reduced-motion: no-preference) {
   /* Each scene gets 80svh of scrolling; the stage is pinned for all of it. */
   .scene-track {
     view-timeline: --scenes block;
@@ -1032,15 +1033,14 @@ h3 {
     }
   }
 
-  /* Motion: screens rise off the floor in 3D and tip away; text rises with them. Reduced motion keeps the fade. */
-  @media (prefers-reduced-motion: no-preference) {
-    .scene-shot { animation-name: s-shot; }
-    .scene-text { animation-name: s-text; }
-    .scene:first-child .scene-shot { animation-name: s-shot-out; }
-    .scene:first-child .scene-text { animation-name: s-text-out; }
-    .scene:last-child .scene-shot { animation-name: s-shot-in; }
-    .scene:last-child .scene-text { animation-name: s-text-in; }
-  }
+  /* Motion: screens rise off the floor in 3D and tip away; text rises with them. */
+  .scene-shot { animation-name: s-shot; }
+  .scene-text { animation-name: s-text; }
+  .scene:first-child .scene-shot { animation-name: s-shot-out; }
+  .scene:first-child .scene-text { animation-name: s-text-out; }
+  .scene:last-child .scene-shot { animation-name: s-shot-in; }
+  .scene:last-child .scene-text { animation-name: s-text-in; }
+}
 }
 
 @keyframes s-fade { 0% { opacity: 0; } 20%, 80% { opacity: 1; } 100% { opacity: 0; } }
