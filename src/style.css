@@ -1133,26 +1133,9 @@ h3 {
   margin: 0;
 }
 .platforms-list .files {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-.files a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 1rem;
-  border-radius: 8px;
-  background: var(--raise);
+  margin-bottom: 0.5rem;
   color: var(--text-d);
   font-weight: 500;
-  text-decoration: none;
-  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
-}
-.files a:hover {
-  background: var(--signal);
-  color: var(--on-signal);
 }
 
 .note {
@@ -1176,7 +1159,13 @@ h3 {
 }
 
 .all {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
   margin-top: 1.5rem;
+  color: var(--dim-d);
+  font-size: 0.9375rem;
 }
 
 .next {

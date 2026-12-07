@@ -14,17 +14,7 @@ const SRC = join(ROOT, "src");
 const OUT = join(ROOT, "public");
 const SITE = "https://hopkeel.dev";
 
-// The release the download links point at. Asset names carry the version, so bump this with each release.
-const VERSION = "0.1.3";
-const DL = `https://github.com/hopkeel/hopkeel/releases/download/v${VERSION}/`;
-const FILES = {
-  appimage: `Hopkeel_${VERSION}_amd64.AppImage`,
-  deb: `Hopkeel_${VERSION}_amd64.deb`,
-  rpm: `Hopkeel-${VERSION}-1.x86_64.rpm`,
-  dmg: `Hopkeel_${VERSION}_universal.dmg`,
-  exe: `Hopkeel_${VERSION}_x64-setup.exe`,
-  msi: `Hopkeel_${VERSION}_x64_en-US.msi`,
-};
+// Downloads link to the latest release page on GitHub, so the site never names a version.
 
 // Served at fixed names (other sites and browsers ask for them by name), so they are not hashed.
 const STABLE = ["og.png", "favicon.ico", "apple-touch-icon.png"];
@@ -87,7 +77,7 @@ const share = `<link rel="canonical" href="${SITE}/">
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${SITE}/og.png">`;
 
-const vars = { version: VERSION, dl: DL, ...Object.fromEntries(Object.entries(FILES).map(([k, v]) => [`f.${k}`, v])) };
+const vars = {};
 
 for (const page of ["index.html", "404.html"]) {
   const pageVars = { ...vars, head: page === "index.html" ? `${base}\n${share}` : base };

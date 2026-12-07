@@ -61,8 +61,7 @@ The custom domain (hopkeel.dev) is set in the Cloudflare dashboard. There is no 
 
 ## Updating for a new release
 
-Change `VERSION` in `build.mjs`. The per-platform download links are built from it and from the release's
-file names. Check that those names haven't changed, then build and commit.
+Nothing to do: the download button goes to GitHub's latest release page.
 
 ## Updating the screenshots
 
