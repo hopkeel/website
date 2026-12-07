@@ -38,31 +38,57 @@
       <h1 id="pitch">SSH for teams, kept in&nbsp;your own&nbsp;git.</h1>
       <p class="lede">Hopkeel is an open-source desktop SSH client. Your hosts and keys live in a vault that syncs through a git remote you choose, with passwords and private keys end-to-end encrypted. No account, no Hopkeel server, and it works offline.</p>
       <p class="actions">
-        <a class="button" href="#download">Download {{version}}</a>
+        <a class="button" href="#download">Download</a>
         <a class="button quiet" href="https://github.com/hopkeel/hopkeel">Source on GitHub</a>
       </p>
       <p class="platforms">For Linux, macOS and Windows. Open source under Apache-2.0.</p>
     </div>
 
     <figure class="route">
+      <div class="co-bg" aria-hidden="true">
+        <div class="co-grid"></div>
+        <div class="co-halo"></div>
+        <div class="co-scan"></div>
+      </div>
       <svg viewBox="0 0 640 480" role="img" translate="no" aria-labelledby="route-title">
-        <title id="route-title">A jump route like the Hopkeel logo: from this laptop, through the bastion host bastion-eu, to the server prod-db. Each hop’s host key is verified before the next is contacted.</title>
-        <path class="line" pathLength="1" d="M70 410 L300 230 L530 110"/>
-        <g class="hop h1">
-          <circle cx="70" cy="410" r="14"/>
-          <text x="100" y="420">this laptop</text>
+        <title id="route-title">Hopkeel connecting, as it does in the app: from this device through the bastion host bastion-eu to prod-db, one hop after the other.</title>
+        <defs>
+          <filter id="co-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g class="link l1">
+          <line class="base" x1="70" y1="410" x2="300" y2="230"/>
+          <line class="draw glow" x1="70" y1="410" x2="300" y2="230" pathLength="1" filter="url(#co-glow)"/>
+          <line class="draw" x1="70" y1="410" x2="300" y2="230" pathLength="1"/>
+          <circle class="pulse" cx="70" cy="410" r="6"/>
         </g>
-        <g class="hop h2">
-          <circle class="hollow" cx="300" cy="230" r="14"/>
-          <text x="330" y="239">bastion-eu</text>
-          <text class="note" x="330" y="270">host key verified</text>
+        <g class="link l2">
+          <line class="base" x1="300" y1="230" x2="530" y2="110"/>
+          <line class="draw glow" x1="300" y1="230" x2="530" y2="110" pathLength="1" filter="url(#co-glow)"/>
+          <line class="draw" x1="300" y1="230" x2="530" y2="110" pathLength="1"/>
+          <circle class="pulse" cx="300" cy="230" r="6"/>
         </g>
-        <g class="hop h3">
-          <circle cx="530" cy="110" r="14"/>
-          <text class="end" x="546" y="46">prod-db</text>
-          <text class="note end" x="546" y="80">host key verified</text>
+        <circle class="device" cx="70" cy="410" r="13.5" filter="url(#co-glow)"/>
+        <text class="label dim" x="70" y="462" text-anchor="middle">this device</text>
+        <g class="node n1">
+          <circle class="orbit" cx="300" cy="230" r="24"/>
+          <circle class="ring" cx="300" cy="230" r="13.5"/>
+          <circle class="dot" cx="300" cy="230" r="13.5"/>
+          <text class="label" x="326" y="272">bastion-eu</text>
+        </g>
+        <g class="node n2 dest">
+          <circle class="orbit" cx="530" cy="110" r="24"/>
+          <circle class="ring" cx="530" cy="110" r="16.5"/>
+          <circle class="dot" cx="530" cy="110" r="16.5"/>
+          <text class="label" x="530" y="164" text-anchor="middle">prod-db</text>
         </g>
       </svg>
+      <ol class="co-steps">
+        <li class="s1">✓ bastion-eu connected</li>
+        <li class="s2">✓ prod-db connected</li>
+      </ol>
     </figure>
   </div>
 
@@ -160,7 +186,7 @@
 
 <div class="dark">
   <section class="download wrap" id="download" aria-labelledby="download-h">
-    <h2 id="download-h">Download Hopkeel {{version}}</h2>
+    <h2 id="download-h">Download Hopkeel</h2>
     <ul class="platforms-list">
       <li>
         <h3>Linux</h3>

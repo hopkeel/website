@@ -239,6 +239,11 @@ img {
 
 /* ---- Hero ---------------------------------------------------------------------------------------- */
 
+/* The connecting background reaches past the route; it never widens the page. */
+.intro {
+  overflow: clip;
+}
+
 .hero {
   display: grid;
   gap: 2rem;
@@ -301,8 +306,13 @@ h1 {
   font-size: 0.9375rem;
 }
 
-/* The route: the logo drawn as a real jump chain. */
+/* The route, as the app draws it while connecting (ConnectRoute and connect.css in the app): each link draws with
+   a pulse travelling along it, the hop is authenticated (a dashed orbit), then fills and rings out; the destination
+   bursts. The app drives this from live state; here it is one fixed timeline of about four seconds.
+   Base styles are the finished, connected state. Under reduced motion that is all there is. */
 .route {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   max-width: 40rem;
 }
@@ -312,51 +322,165 @@ h1 {
   height: auto;
   overflow: visible;
 }
-.route .line {
+.route .base {
+  stroke: #232831;
+  stroke-width: 3;
+}
+.route .draw {
   fill: none;
   stroke: var(--signal);
-  stroke-width: 5;
+  stroke-width: 3.75;
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
-.route circle {
+.route .pulse {
+  fill: #c5ebe4;
+  opacity: 0;
+}
+.route .device {
   fill: var(--signal);
 }
-.route .hollow {
-  fill: var(--ground);
+.route .dot {
+  fill: var(--signal);
   stroke: var(--signal);
-  stroke-width: 5;
+  stroke-width: 3;
 }
-.route text {
+.route .orbit {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2.25;
+  stroke-dasharray: 9 12;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.route .ring {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2.25;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.route .label {
   fill: var(--text-d);
-  font-family: var(--font-mono);
-  font-size: 28px;
-}
-.route .end {
-  text-anchor: end;
-}
-.route .note {
-  fill: var(--dim-d);
+  font-family: var(--font-body);
   font-size: 24px;
 }
+.route .dest .label {
+  font-size: 26px;
+  font-weight: 500;
+}
+.route .label.dim {
+  fill: var(--dim-d);
+}
 
-/* The page's one moment of motion: the route draws from the laptop to the server, once. */
+/* The app's step list, in the app's terminal type. */
+.co-steps {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+/* The connecting background: a faint grid, a breathing halo and a scan band, behind the route. */
+.co-bg {
+  position: absolute;
+  inset: -18% -30%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* Fade every layer out before the edge, so the scan band never shows a hard border. */
+  mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+}
+.co-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(94, 234, 212, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 234, 212, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at 50% 45%, #000 20%, transparent 70%);
+}
+.co-halo {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 90%;
+  height: 80%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(94, 234, 212, 0.16), transparent 65%);
+  opacity: 0.5;
+}
+.co-scan {
+  position: absolute;
+  inset: 0 0 50%;
+  background: linear-gradient(transparent, rgba(94, 234, 212, 0.05) 85%, rgba(94, 234, 212, 0.12));
+  opacity: 0;
+}
+
+/* The timeline (seconds): link 1 draws 0.3 to 1.2, bastion-eu authenticates to 2.0 and connects; link 2 draws 2.1
+   to 3.0, prod-db authenticates to 3.8 and connects. The background moves only while it connects, then rests, so
+   nothing on the page moves for longer than five seconds. */
 @media (prefers-reduced-motion: no-preference) {
-  .route .line {
-    animation: draw 300ms var(--ease-out) 300ms both;
+  .route .l1 .draw:not(.glow) {
+    animation: co-draw 0.9s var(--ease-out) 0.3s both;
   }
-  .route .hop {
-    animation: appear 200ms var(--ease-out) both;
+  .route .l2 .draw:not(.glow) {
+    animation: co-draw 0.9s var(--ease-out) 2.1s both;
   }
-  .route .h2 {
-    animation-delay: 450ms;
+  .route .l1 .glow {
+    animation: co-wait 1.2s;
   }
-  .route .h3 {
-    animation-delay: 650ms;
+  .route .l2 .glow {
+    animation: co-wait 3s;
+  }
+  .route .l1 .pulse {
+    --dx: 230px;
+    --dy: -180px;
+    animation: co-travel 0.9s linear 0.3s;
+  }
+  .route .l2 .pulse {
+    --dx: 230px;
+    --dy: -120px;
+    animation: co-travel 0.9s linear 2.1s;
+  }
+  .route .n1 .orbit {
+    animation: co-show 0.8s linear 1.2s, co-spin 1.2s linear 1.2s;
+  }
+  .route .n2 .orbit {
+    animation: co-show 0.8s linear 3s, co-spin 1.2s linear 3s;
+  }
+  /* Hollow until connected, as in the app. */
+  .route .n1 .dot {
+    animation: co-hollow 2s;
+  }
+  .route .n2 .dot {
+    animation: co-hollow 3.8s;
+  }
+  .route .n1 .ring {
+    animation: co-ring 0.6s ease-out 2s;
+  }
+  .route .n2 .ring {
+    animation: co-burst 0.84s ease-out 3.8s;
+  }
+  .co-steps .s1 {
+    animation: co-line 0.35s ease-out 2s both;
+  }
+  .co-steps .s2 {
+    animation: co-line 0.35s ease-out 3.8s both;
+  }
+  .co-halo {
+    animation: co-breathe 3.2s ease-in-out 1.25;
+  }
+  .co-scan {
+    animation: co-scan 3.6s linear 0.2s;
   }
 }
-@keyframes draw {
+@keyframes co-draw {
   from {
     stroke-dashoffset: 1;
   }
@@ -364,12 +488,82 @@ h1 {
     stroke-dashoffset: 0;
   }
 }
-@keyframes appear {
-  from {
+@keyframes co-wait {
+  from,
+  to {
     opacity: 0;
+  }
+}
+@keyframes co-show {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes co-travel {
+  from {
+    opacity: 1;
+    transform: translate(0, 0);
   }
   to {
     opacity: 1;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+@keyframes co-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes co-hollow {
+  from,
+  to {
+    fill: var(--ground);
+  }
+}
+@keyframes co-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.33);
+  }
+}
+@keyframes co-burst {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(4.36);
+  }
+}
+@keyframes co-line {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes co-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+@keyframes co-scan {
+  from {
+    opacity: 0.5;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 0.5;
+    transform: translateY(200%);
   }
 }
 
