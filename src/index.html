@@ -11,9 +11,10 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="dark">
- <div class="stage">
+ <div class="stage" data-glow>
   <div class="co-bg" aria-hidden="true">
     <div class="co-grid"></div>
+    <div class="grid-glow"></div>
     <div class="co-floor"><div class="co-floor-lines"></div></div>
     <div class="co-halo"></div>
     <div class="co-scan"></div>
@@ -118,7 +119,8 @@
       <span class="scene-mark" id="f-tunnels"></span>
       <span class="scene-mark" id="f-snippets"></span>
       <span class="scene-mark" id="f-keychain"></span>
-      <div class="scene-stage">
+      <div class="scene-stage" data-glow>
+        <div class="grid-glow" aria-hidden="true"></div>
         <div class="wrap scene-inner">
           <nav class="scene-stops" aria-label="Everything you do on a server: steps">
             <ol>
@@ -257,7 +259,8 @@
       <span class="scene-mark" id="v-signed"></span>
       <span class="scene-mark" id="v-refused"></span>
       <span class="scene-mark" id="v-conflicts"></span>
-      <div class="scene-stage">
+      <div class="scene-stage" data-glow>
+        <div class="grid-glow" aria-hidden="true"></div>
         <div class="wrap scene-inner">
           <nav class="scene-stops" aria-label="A vault your team shares through git: steps">
             <ol>
@@ -447,5 +450,6 @@
     <p><a href="https://github.com/hopkeel/hopkeel">GitHub</a> <a href="https://github.com/hopkeel/hopkeel/blob/main/SECURITY.md">Security policy</a> <a href="https://github.com/hopkeel/hopkeel/blob/main/CHANGELOG.md">Changelog</a></p>
   </footer>
 </div>
+<script src="asset:glow.js" defer></script>
 </body>
 </html>

@@ -3,7 +3,8 @@
 The public website for [Hopkeel](https://github.com/hopkeel/hopkeel), an open-source desktop SSH client. A
 single static page plus a 404, served by Cloudflare Pages.
 
-It ships no JavaScript, makes no requests to other sites, and has no trackers or analytics. Fonts are
+It ships one small script (`src/glow.js`, a pointer glow on the background grid; the page works fully without
+it), makes no requests to other sites, and has no trackers or analytics. Fonts are
 self-hosted.
 
 ## Build and preview
@@ -51,8 +52,8 @@ The custom domain (hopkeel.dev) is set in the Cloudflare dashboard. There is no 
   `public/assets/`. `_headers` caches `/assets/*` for a year as immutable. A changed file gets a new name,
   so nobody keeps a stale copy.
 - HTML is cached for five minutes.
-- The CSP is `default-src 'self'; script-src 'none'; style-src 'self'` with no third-party origins. The
-  build fails if a page contains a `<script>`, a `<style>`, a `style=` attribute or an inline event handler.
+- The CSP is `default-src 'self'; script-src 'self'; style-src 'self'` with no third-party origins. The
+  build fails if a page contains an inline `<script>`, a `<style>`, a `style=` attribute or an inline event handler.
 - On Cloudflare Pages a header set by two matching rules is comma-joined, so the `/assets/*` rule
   detaches `Cache-Control` (`! Cache-Control`) before setting its own. `serve.mjs` merges the same way, so
   the local preview shows the real headers.

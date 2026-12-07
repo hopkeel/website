@@ -56,6 +56,8 @@ const resolveAssets = (text, file) => {
   return out;
 };
 
+emit("glow.js");
+
 const css = resolveAssets(readFileSync(join(SRC, "style.css"), "utf8"), "style.css");
 const cssName = hashedName("style.css", css);
 writeFileSync(join(OUT, "assets", cssName), css);
@@ -95,7 +97,7 @@ for (const page of ["index.html", "404.html"]) {
   });
   html = resolveAssets(html, page);
   // The CSP allows no inline script or style (src/_headers); fail the build rather than ship a page it blocks.
-  const inline = html.match(/<script|<style|\sstyle=|\son[a-z]+=/i);
+  const inline = html.match(/<script(?![^>]*\ssrc=)|<style|\sstyle=|\son[a-z]+=/i);
   if (inline) throw new Error(`${page}: inline ${inline[0].trim()} would be blocked by the CSP`);
   writeFileSync(join(OUT, page), html);
 }

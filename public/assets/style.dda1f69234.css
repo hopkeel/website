@@ -434,6 +434,29 @@ h1 {
   background-position: center top;
   mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.6) 45%, transparent 80%);
 }
+/* The grid lit around the pointer (src/glow.js sets --mx/--my on the [data-glow] host). Without the script, or
+   on touch screens, it never shows. */
+.grid-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(94, 234, 212, 0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 234, 212, 0.6) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center top;
+  mask-image: radial-gradient(circle 220px at var(--mx, -999px) var(--my, -999px), #000, rgba(0, 0, 0, 0.3) 45%, transparent);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+.glow-on > .grid-glow,
+.glow-on > .co-bg > .grid-glow {
+  opacity: 1;
+}
+.scene-stage > .grid-glow {
+  display: none;
+  background-position: 0 0;
+}
+
 /* The floor: a wide plane tilted away from the viewer, its far edge fading into a horizon. */
 .co-floor {
   position: absolute;
@@ -860,7 +883,11 @@ h3 {
       linear-gradient(rgba(230, 232, 236, 0.035) 1px, transparent 1px) 0 0 / 40px 40px,
       linear-gradient(90deg, rgba(230, 232, 236, 0.035) 1px, transparent 1px) 0 0 / 40px 40px;
   }
+  .scene-stage > .grid-glow {
+    display: block;
+  }
   .scene-inner {
+    position: relative;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
     align-content: center;
