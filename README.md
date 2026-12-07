@@ -44,6 +44,7 @@ The custom domain (hopkeel.dev) is set in the Cloudflare dashboard. There is no 
 | `src/_headers`, `src/_redirects` | Security and cache headers; `/download` and `/source` redirects. |
 | `build.mjs` | The build: content-hashes assets, fills in the pages, writes `public/`. |
 | `serve.mjs` | A local server that applies `_headers` the way Cloudflare Pages does. |
+| `tools/terminal-frames.mjs`, `tools/terminal-anim.py` | Remake the Terminal scene's animation (an animated WebP; reduced motion gets its last frame as a still). See the comment at the top of `terminal-frames.mjs`. |
 | `tools/images.py` | Remakes `src/img/` from `src/img/source/`. Needs Python 3 and Pillow. Its outputs are committed. |
 
 ## How the build works

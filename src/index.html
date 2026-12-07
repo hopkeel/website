@@ -136,8 +136,9 @@
           <article class="scene" aria-labelledby="f-terminal-h">
             <div class="scene-shot">
               <picture>
-                        <source type="image/webp" srcset="asset:img/terminal-800.webp 800w, asset:img/terminal-1400.webp 1400w" sizes="(min-width: 64rem) 46rem, 94vw">
-                        <img src="asset:img/terminal-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A terminal session on prod-db, with a side rail showing the host, the login, a three-hop route through bastion-eu and db-jump, and disk and memory use.">
+                        <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="asset:img/terminal-800.webp 800w, asset:img/terminal-1400.webp 1400w" sizes="(min-width: 64rem) 66vw, 94vw">
+                        <source type="image/webp" srcset="asset:img/terminal-anim-800.webp 800w, asset:img/terminal-anim-1400.webp 1400w" sizes="(min-width: 64rem) 66vw, 94vw">
+                        <img src="asset:img/terminal-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A terminal session on prod-db: commands typed one by one show the PostgreSQL service running, its disk 70% full, recent log lines and a query of orders by status. A side rail shows showing the host, the login, a three-hop route through bastion-eu and db-jump, and disk and memory use.">
                       </picture>
             </div>
             <div class="scene-text">
@@ -148,7 +149,7 @@
           <article class="scene" aria-labelledby="f-files-h">
             <div class="scene-shot">
               <picture>
-                        <source type="image/webp" srcset="asset:img/files-800.webp 800w, asset:img/files-1400.webp 1400w" sizes="(min-width: 64rem) 46rem, 94vw">
+                        <source type="image/webp" srcset="asset:img/files-800.webp 800w, asset:img/files-1400.webp 1400w" sizes="(min-width: 64rem) 66vw, 94vw">
                         <img src="asset:img/files-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The terminal beside a Files pane browsing /srv/app/releases over SFTP, with a list of uploads and downloads in progress, one paused and one refused for permissions.">
                       </picture>
             </div>
@@ -160,7 +161,7 @@
           <article class="scene" aria-labelledby="f-split-h">
             <div class="scene-shot">
               <picture>
-                        <source type="image/webp" srcset="asset:img/split-800.webp 800w, asset:img/split-1400.webp 1400w" sizes="(min-width: 64rem) 46rem, 94vw">
+                        <source type="image/webp" srcset="asset:img/split-800.webp 800w, asset:img/split-1400.webp 1400w" sizes="(min-width: 64rem) 66vw, 94vw">
                         <img src="asset:img/split-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A tab split into three terminal panes, two of them outlined because typing is broadcast to both, with a bar saying typing goes to 2 panes and a Stop link.">
                       </picture>
             </div>
@@ -172,7 +173,7 @@
           <article class="scene" aria-labelledby="f-tunnels-h">
             <div class="scene-shot">
               <picture>
-                        <source type="image/webp" srcset="asset:img/tunnels-800.webp 800w, asset:img/tunnels-1400.webp 1400w" sizes="(min-width: 64rem) 46rem, 94vw">
+                        <source type="image/webp" srcset="asset:img/tunnels-800.webp 800w, asset:img/tunnels-1400.webp 1400w" sizes="(min-width: 64rem) 66vw, 94vw">
                         <img src="asset:img/tunnels-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The Tunnels tab: a local tunnel to Postgres that is up with its traffic, a remote tunnel the server refused because the port is in use, and a stopped SOCKS tunnel, each through bastion-eu and db-jump.">
                       </picture>
             </div>
@@ -184,7 +185,7 @@
           <article class="scene" aria-labelledby="f-snippets-h">
             <div class="scene-shot">
               <picture>
-                        <source type="image/webp" srcset="asset:img/snippets-800.webp 800w, asset:img/snippets-1400.webp 1400w" sizes="(min-width: 64rem) 46rem, 94vw">
+                        <source type="image/webp" srcset="asset:img/snippets-800.webp 800w, asset:img/snippets-1400.webp 1400w" sizes="(min-width: 64rem) 66vw, 94vw">
                         <img src="asset:img/snippets-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A command run on four hosts: one still running, one finished with exit 0, one whose connection was refused, and one that exited with code 3, with buttons to re-run the failed ones.">
                       </picture>
             </div>
@@ -196,7 +197,7 @@
           <article class="scene" aria-labelledby="f-keychain-h">
             <div class="scene-shot">
               <picture>
-                        <source type="image/webp" srcset="asset:img/keychain-800.webp 800w, asset:img/keychain-1400.webp 1400w" sizes="(min-width: 64rem) 46rem, 94vw">
+                        <source type="image/webp" srcset="asset:img/keychain-800.webp 800w, asset:img/keychain-1400.webp 1400w" sizes="(min-width: 64rem) 66vw, 94vw">
                         <img src="asset:img/keychain-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The Keychain’s Keys tab: two keys with their fingerprints, protection, the identities that use them and their age, and a menu on ops-2024 offering Rotate and Change passphrase, beside an Install on hosts button.">
                       </picture>
             </div>
@@ -275,7 +276,7 @@
           <article class="scene" aria-labelledby="v-address-h">
             <div class="scene-shot">
               <picture>
-                        <source type="image/webp" srcset="asset:img/vault-remote-800.webp 800w, asset:img/vault-remote-1400.webp 1400w" sizes="(min-width: 64rem) 46rem, 94vw">
+                        <source type="image/webp" srcset="asset:img/vault-remote-800.webp 800w, asset:img/vault-remote-1400.webp 1400w" sizes="(min-width: 64rem) 66vw, 94vw">
                         <img src="asset:img/vault-remote-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="Adding a remote to a vault: a sync address over SSH, sign-in with the SSH agent, the first send of 6 hosts and 4 sealed secrets, and a note that host names, addresses and folders are stored as plain text while secrets are encrypted.">
                       </picture>
             </div>
@@ -287,7 +288,7 @@
           <article class="scene" aria-labelledby="v-people-h">
             <div class="scene-shot">
               <picture>
-                        <source type="image/webp" srcset="asset:img/vault-invite-800.webp 800w, asset:img/vault-invite-1400.webp 1400w" sizes="(min-width: 64rem) 46rem, 94vw">
+                        <source type="image/webp" srcset="asset:img/vault-invite-800.webp 800w, asset:img/vault-invite-1400.webp 1400w" sizes="(min-width: 64rem) 66vw, 94vw">
                         <img src="asset:img/vault-invite-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="Members and access for the Platform team vault: two admins with two devices each, a note on who can see what, and an Invite person panel asking who the invite is for.">
                       </picture>
             </div>
@@ -299,7 +300,7 @@
           <article class="scene" aria-labelledby="v-signed-h">
             <div class="scene-shot">
               <picture>
-                        <source type="image/webp" srcset="asset:img/team-vault-800.webp 800w, asset:img/team-vault-1400.webp 1400w" sizes="(min-width: 64rem) 46rem, 94vw">
+                        <source type="image/webp" srcset="asset:img/team-vault-800.webp 800w, asset:img/team-vault-1400.webp 1400w" sizes="(min-width: 64rem) 66vw, 94vw">
                         <img src="asset:img/team-vault-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A team vault’s activity: synced changes, each marked Verified, one changing three production hosts with two changes flagged as security-relevant and a View diff button on each.">
                       </picture>
             </div>
@@ -311,7 +312,7 @@
           <article class="scene" aria-labelledby="v-refused-h">
             <div class="scene-shot">
               <picture>
-                        <source type="image/webp" srcset="asset:img/refused-800.webp 800w, asset:img/refused-1400.webp 1400w" sizes="(min-width: 64rem) 46rem, 94vw">
+                        <source type="image/webp" srcset="asset:img/refused-800.webp 800w, asset:img/refused-1400.webp 1400w" sizes="(min-width: 64rem) 66vw, 94vw">
                         <img src="asset:img/refused-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A change marked Unverified: merged on the sync server, not signed by a member. A table compares the trusted and incoming values of prod/api-1, the changed address and jump route flagged security-relevant, above the file diff.">
                       </picture>
             </div>
@@ -323,7 +324,7 @@
           <article class="scene" aria-labelledby="v-conflicts-h">
             <div class="scene-shot">
               <picture>
-                        <source type="image/webp" srcset="asset:img/conflict-800.webp 800w, asset:img/conflict-1400.webp 1400w" sizes="(min-width: 64rem) 46rem, 94vw">
+                        <source type="image/webp" srcset="asset:img/conflict-800.webp 800w, asset:img/conflict-1400.webp 1400w" sizes="(min-width: 64rem) 66vw, 94vw">
                         <img src="asset:img/conflict-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="Resolving a conflict on db-1: three fields merged on their own, and the address, jump route and password each offer Mine, Theirs or Edit.">
                       </picture>
             </div>
