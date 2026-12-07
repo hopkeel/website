@@ -689,18 +689,104 @@ h3 {
   line-height: 1.5;
 }
 
-.features {
-  display: grid;
-  gap: 1.5rem 2rem;
-  margin: 2rem 0 0;
+/* Features: one row per feature, its screenshot beside it, sides alternating on wide screens. */
+.features-band {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
 }
-.features dt {
+.feature-list {
+  display: grid;
+  gap: clamp(3rem, 7vw, 5.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.feature {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+.feature-text p {
+  margin: 0;
+  color: var(--dim);
+  max-width: 30rem;
+}
+.feature h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.feature img,
+.pair img {
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(14, 16, 19, 0.06), 0 18px 48px rgba(14, 16, 19, 0.07);
+}
+
+/* Screens side by side under a section, each with a caption: pairs, and the trio of sign-in steps. */
+.pair,
+.trio {
+  display: grid;
+  gap: 2rem;
+  grid-column: 1 / -1;
+  order: 3;
+}
+.trio {
+  align-items: start;
+}
+:is(.pair, .trio) figure {
+  margin: 0;
+}
+.trio img {
+  border-radius: 10px;
+}
+:is(.pair, .trio) figcaption {
+  margin-top: 0.9rem;
+  color: var(--dim);
+  font-size: 0.9375rem;
+}
+
+/* The rest of the release, as a plain list after the feature rows. */
+.also {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 12px;
+  background: var(--fill);
+}
+.also h3 {
+  margin-bottom: 1rem;
+}
+.also ul {
+  display: grid;
+  gap: 0.75rem 2.5rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--dim);
+}
+.also li::marker {
+  color: var(--teal);
+}
+
+.ext {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.75rem 0;
+}
+.ext dt {
+  font-family: var(--font-head);
+  font-size: 1.1875rem;
   font-weight: 500;
   margin-bottom: 0.25rem;
 }
-.features dd {
+.ext dd {
   margin: 0;
   color: var(--dim);
+}
+
+.points {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+}
+.points li::marker {
+  color: var(--teal);
 }
 
 .shots {
@@ -896,7 +982,7 @@ h3 {
 /* ---- Wider screens ------------------------------------------------------------------------------- */
 
 @media (min-width: 48rem) {
-  .features {
+  .also ul {
     grid-template-columns: 1fr 1fr;
   }
   .facts {
@@ -908,6 +994,22 @@ h3 {
 }
 
 @media (min-width: 64rem) {
+  .feature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 4rem;
+  }
+  .feature:nth-child(even) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .feature:nth-child(even) .feature-text {
+    order: 2;
+  }
+  .trio {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
   .hero {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
@@ -947,9 +1049,6 @@ h3 {
     order: 1;
     position: sticky;
     top: 2rem;
-  }
-  .features {
-    grid-template-columns: 1fr;
   }
 }
 

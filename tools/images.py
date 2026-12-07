@@ -23,12 +23,16 @@ DIM = (163, 172, 186)
 def screenshots():
     for png in sorted(SRC.glob("*.png")):
         im = Image.open(png).convert("RGB")
-        for width in (1400, 800):
+        # Never upscale: a smaller source (a cropped dialog) keeps its own width as the large size.
+        large = min(1400, im.width)
+        if im.width > large:
+            im = im.resize((large, round(im.height * large / im.width)), Image.LANCZOS)
+        for width in sorted({large, 800}, reverse=True):
             sized = im if im.width == width else im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
             sized.save(OUT / f"{png.stem}-{width}.webp", "WEBP", quality=82, method=6)
         # The fallback for browsers without WebP: a 256-colour PNG, which UI screenshots survive.
         im.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(
-            OUT / f"{png.stem}-1400.png", optimize=True
+            OUT / f"{png.stem}-{large}.png", optimize=True
         )
 
 

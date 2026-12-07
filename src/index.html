@@ -106,28 +106,105 @@
 </div>
 
 <main id="main">
-  <section class="band wrap" id="features" aria-labelledby="features-h">
+  <section class="wrap features-band" id="features" aria-labelledby="features-h">
     <div class="text">
       <h2 id="features-h">Everything you do on a server</h2>
       <p>One window for the terminal, the files and the tunnels of every host you reach, however many bastions stand in the way.</p>
-      <dl class="features">
-        <div><dt>Terminal and jump hosts</dt><dd>Chain through any number of bastions. Each hop’s host key is checked before the next is contacted. Tabs, search, themes and a command palette.</dd></div>
-        <div><dt>Files over SFTP</dt><dd>Browse the host beside its terminal. Uploads and downloads resume, and a name clash asks before anything is overwritten. Open a remote file in your own editor.</dd></div>
-        <div><dt>Tunnels</dt><dd>Local, remote and SOCKS tunnels, saved per host, with live status.</dd></div>
-        <div><dt>Snippets</dt><dd>Saved commands with fill-in fields. Run one on several hosts after a confirm.</dd></div>
-        <div><dt>Split panes</dt><dd>Split a tab into panes, and type into several at once.</dd></div>
-        <div><dt>Remote desktop <span class="beta">Beta</span></dt><dd>Open the RDP, VNC and SSH connections of an Apache Guacamole server you already run.</dd></div>
+    </div>
+    <div class="feature-list">
+      <div class="feature">
+        <div class="feature-text">
+          <h3>Terminal and jump hosts</h3>
+          <p>Chain through any number of bastions. Each hop’s host key is checked before the next is contacted, and the side rail shows the route, the login and the host. Tabs, search, themes and a command palette, commands that run on connect, saved session output, highlighted keywords, and a notice when a long command finishes.</p>
+        </div>
+        <picture>
+          <source type="image/webp" srcset="asset:img/terminal-800.webp 800w, asset:img/terminal-1400.webp 1400w" sizes="(min-width: 64rem) 44rem, 94vw">
+          <img src="asset:img/terminal-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A terminal session on prod-db, with a side rail showing the host, the login, a three-hop route through bastion-eu and db-jump, and disk and memory use.">
+        </picture>
+      </div>
+      <div class="feature">
+        <div class="feature-text">
+          <h3>Files over SFTP</h3>
+          <p>Browse the host beside its terminal. Uploads and downloads resume, and a name clash asks before anything is overwritten. Open a remote file in your own editor, and saving sends it back.</p>
+        </div>
+        <picture>
+          <source type="image/webp" srcset="asset:img/files-800.webp 800w, asset:img/files-1400.webp 1400w" sizes="(min-width: 64rem) 44rem, 94vw">
+          <img src="asset:img/files-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The terminal beside a Files pane browsing /srv/app/releases over SFTP, with a list of uploads and downloads in progress, one paused and one refused for permissions.">
+        </picture>
+      </div>
+      <div class="feature">
+        <div class="feature-text">
+          <h3>Split panes</h3>
+          <p>Split a tab into panes, and type into several at once. Hopkeel marks every pane that receives your typing, so you always know where a command goes.</p>
+        </div>
+        <picture>
+          <source type="image/webp" srcset="asset:img/split-800.webp 800w, asset:img/split-1400.webp 1400w" sizes="(min-width: 64rem) 44rem, 94vw">
+          <img src="asset:img/split-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A tab split into three terminal panes, two of them outlined because typing is broadcast to both, with a bar saying typing goes to 2 panes and a Stop link.">
+        </picture>
+      </div>
+      <div class="feature">
+        <div class="feature-text">
+          <h3>Tunnels</h3>
+          <p>Local, remote and SOCKS tunnels, saved per host, with live status and traffic. Starting one connects its host in the background, no terminal tab needed.</p>
+        </div>
+        <picture>
+          <source type="image/webp" srcset="asset:img/tunnels-800.webp 800w, asset:img/tunnels-1400.webp 1400w" sizes="(min-width: 64rem) 44rem, 94vw">
+          <img src="asset:img/tunnels-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The Tunnels tab: a local tunnel to Postgres that is up with its traffic, a remote tunnel the server refused because the port is in use, and a stopped SOCKS tunnel, each through bastion-eu and db-jump.">
+        </picture>
+      </div>
+      <div class="feature">
+        <div class="feature-text">
+          <h3>Snippets</h3>
+          <p>Saved commands with fill-in fields. Run one on several hosts after a confirm, and watch each host’s result come in.</p>
+        </div>
+        <picture>
+          <source type="image/webp" srcset="asset:img/snippets-800.webp 800w, asset:img/snippets-1400.webp 1400w" sizes="(min-width: 64rem) 44rem, 94vw">
+          <img src="asset:img/snippets-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A command run on four hosts: one still running, one finished with exit 0, one whose connection was refused, and one that exited with code 3, with buttons to re-run the failed ones.">
+        </picture>
+      </div>
+      <div class="feature">
+        <div class="feature-text">
+          <h3>Keychain</h3>
+          <p>Generate SSH keys or import them from <code>~/.ssh</code> and files, install a public key on your hosts, and rotate a key across every host that uses it. Private keys stay encrypted in the vault; only the public key can be copied.</p>
+        </div>
+        <picture>
+          <source type="image/webp" srcset="asset:img/keychain-800.webp 800w, asset:img/keychain-1400.webp 1400w" sizes="(min-width: 64rem) 44rem, 94vw">
+          <img src="asset:img/keychain-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The Keychain’s Keys tab: two keys with their fingerprints, protection, the identities that use them and their age, and a menu on ops-2024 offering Rotate and Change passphrase, beside an Install on hosts button.">
+        </picture>
+      </div>
+    </div>
+    <div class="also">
+      <h3>Also in this release</h3>
+      <ul>
+        <li>Sign in with a password, an SSH key (OpenSSH, PEM or PKCS#8), the SSH agent, or keyboard-interactive with one-time codes filled in from the vault.</li>
+        <li>Folders pass identity, jump route and terminal settings down to their hosts, and a host can override any of them.</li>
+        <li>HTTP CONNECT and SOCKS5 proxies for the first hop of a route.</li>
+        <li>Automatic reconnect with a visible countdown. Agent forwarding stays off unless you turn it on.</li>
+        <li>Copy or move hosts between vaults, and show several vaults side by side.</li>
+        <li>Import from <code>~/.ssh/config</code>, and export back to an <code>ssh_config</code> file.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band wrap" id="extensions" aria-labelledby="ext-h">
+    <div class="text">
+      <h2 id="ext-h">Built-in extensions</h2>
+      <p>Two extensions come with Hopkeel. They work on your remote hosts over the SSH session, and on this computer too.</p>
+      <dl class="ext">
+        <div><dt>Docker</dt><dd>Compose projects, containers and images, with their usage and disk use. Read the last 500 lines of a log, and a container’s environment with values hidden until you reveal one. Start, stop, restart and remove containers, bring compose projects up, down or pull them, and prune with a preview first. On this computer it runs on Linux and macOS.</dd></div>
+        <div><dt>Host Stats</dt><dd>Disk, memory, load and the top processes, in cards beside the terminal, with argument values in command lines masked. On this computer it runs on Linux.</dd></div>
       </dl>
+      <p>Each extension says in Settings exactly what it runs on a host and what it reads. They run only fixed commands, never a shell and never sudo, and only while their view or card is showing. You choose where each one may run: on every host, on hosts with a tag or in a folder, or only after it asks.</p>
     </div>
     <div class="shots">
       <picture>
-        <source type="image/webp" srcset="asset:img/terminal-800.webp 800w, asset:img/terminal-1400.webp 1400w" sizes="(min-width: 64rem) 38rem, 94vw">
-        <img src="asset:img/terminal-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A terminal session on prod-db, with a side rail showing the host, the login, a three-hop route through bastion-eu and db-jump, and disk and memory use.">
-      </picture>
+          <source type="image/webp" srcset="asset:img/extensions-800.webp 800w, asset:img/extensions-1400.webp 1400w" sizes="(min-width: 64rem) 38rem, 94vw">
+          <img src="asset:img/extensions-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="Docker and Host Stats on this computer: a Docker pane listing two compose projects and a standalone container with their status, CPU and memory, beside cards for disk usage, memory, top processes and container counts.">
+        </picture>
       <picture>
-        <source type="image/webp" srcset="asset:img/files-800.webp 800w, asset:img/files-1400.webp 1400w" sizes="(min-width: 64rem) 38rem, 94vw">
-        <img src="asset:img/files-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The terminal beside a Files pane browsing /srv/app/releases over SFTP, with a list of uploads and downloads in progress, one paused and one refused for permissions.">
-      </picture>
+          <source type="image/webp" srcset="asset:img/extension-settings-800.webp 800w, asset:img/extension-settings-1400.webp 1400w" sizes="(min-width: 64rem) 38rem, 94vw">
+          <img src="asset:img/extension-settings-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="Settings, Extensions: the Docker extension’s page, listing in plain sentences the commands it runs and what it reads, where it runs (all hosts, hosts tagged docker or in folder prod/, or ask first) and its options.">
+        </picture>
     </div>
   </section>
 
@@ -149,6 +226,23 @@
         <img src="asset:img/team-vault-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A team vault’s activity: synced changes, each marked Verified, one changing three production hosts with two changes flagged as security-relevant and a View diff button on each.">
       </picture>
     </div>
+  
+    <div class="pair">
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="asset:img/refused-800.webp 800w, asset:img/refused-1400.webp 1400w" sizes="(min-width: 64rem) 35rem, 94vw">
+          <img src="asset:img/refused-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A change in the vault’s history marked Unverified: merged on the sync server, not signed by a member. A table compares the trusted and incoming values of prod/api-1, the changed address and jump route flagged security-relevant, above the file diff.">
+        </picture>
+        <figcaption>A change no member signed is held back, with exactly what it would change.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="asset:img/conflict-800.webp 800w, asset:img/conflict-1400.webp 1400w" sizes="(min-width: 64rem) 35rem, 94vw">
+          <img src="asset:img/conflict-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="Resolving a conflict on db-1: three fields merged on their own, and the address, jump route and password each offer Mine, Theirs or Edit.">
+        </picture>
+        <figcaption>When two people change the same host, you pick mine or theirs, field by field.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="band wrap" id="security" aria-labelledby="security-h">
@@ -168,14 +262,57 @@
   <section class="band wrap desk" id="remote-desktop" aria-labelledby="desk-h">
     <div class="text">
       <h2 id="desk-h">Remote desktop through Apache Guacamole <span class="beta">Beta</span></h2>
-      <p>If you already run an <a href="https://guacamole.apache.org/">Apache Guacamole</a> server, Hopkeel can sign in to it and open its RDP, VNC and SSH connections in tabs, in folders that mirror the server’s groups. Connections, credentials and permissions stay on that server.</p>
-      <p>Sign in with a password, a one-time code or single sign-on. The clipboard is shared as the server allows. It is new, so expect rough edges.</p>
+      <p>If you already run an <a href="https://guacamole.apache.org/">Apache Guacamole</a> server, Hopkeel signs in to it and opens its RDP, VNC and SSH connections in tabs, beside your terminals, in folders that mirror the server’s connection groups. Connections, credentials and permissions stay on that server.</p>
+      <ul class="points">
+        <li>Sign in the way your server does: a username and password (the server’s own users or LDAP), with a one-time code when the server asks for one, or single sign-on through OpenID or SAML, such as Microsoft Entra ID. Your password goes only to that server and is never saved.</li>
+        <li>Keyboard capture: Hopkeel’s own shortcuts step aside and your keys go to the remote desktop. Press Esc twice to take them back.</li>
+        <li>The clipboard is shared as the server allows it: both ways, one way, or off. And full screen.</li>
+      </ul>
     </div>
     <div class="shots">
       <picture>
-        <source type="image/webp" srcset="asset:img/remote-desktop-800.webp 800w, asset:img/remote-desktop-1400.webp 1400w" sizes="(min-width: 64rem) 38rem, 94vw">
-        <img src="asset:img/remote-desktop-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A Guacamole server’s connections in Hopkeel: folders such as Engineering and Studio, and RDP and SSH connections whose logins are held by the server.">
-      </picture>
+          <source type="image/webp" srcset="asset:img/remote-desktop-800.webp 800w, asset:img/remote-desktop-1400.webp 1400w" sizes="(min-width: 64rem) 38rem, 94vw">
+          <img src="asset:img/remote-desktop-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A Guacamole server’s connections in Hopkeel: folders such as Engineering and Studio, and RDP and SSH connections whose logins are held by the server.">
+        </picture>
+    </div>
+    <div class="trio">
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="asset:img/guac-password-800.webp 800w, asset:img/guac-password-904.webp 904w" sizes="(min-width: 64rem) 22rem, 94vw">
+          <img src="asset:img/guac-password-904.png" width="904" height="840" loading="lazy" decoding="async" alt="Adding a Guacamole server, step 1 of 2: the server address with its certificate verified, and username and password fields. The note says the password goes to that server only and is never saved.">
+        </picture>
+        <figcaption>Username and password</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="asset:img/guac-code-800.webp 800w, asset:img/guac-code-904.webp 904w" sizes="(min-width: 64rem) 22rem, 94vw">
+          <img src="asset:img/guac-code-904.png" width="904" height="674" loading="lazy" decoding="async" alt="Step 2 of 2: the server asks for the 6-digit code from an authenticator app, in six boxes. The sign-in token stays in memory and ends on lock, quit or sign-out.">
+        </picture>
+        <figcaption>A one-time code, when the server asks</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="asset:img/guac-sso-800.webp 800w, asset:img/guac-sso-904.webp 904w" sizes="(min-width: 64rem) 22rem, 94vw">
+          <img src="asset:img/guac-sso-904.png" width="904" height="594" loading="lazy" decoding="async" alt="A server that signs in with Microsoft: Hopkeel offers a Sign in with Microsoft button that opens the sign-in window; Hopkeel never sees the password.">
+        </picture>
+        <figcaption>Single sign-on (OpenID or SAML)</figcaption>
+      </figure>
+    </div>
+    <div class="pair">
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="asset:img/keyboard-800.webp 800w, asset:img/keyboard-1400.webp 1400w" sizes="(min-width: 64rem) 35rem, 94vw">
+          <img src="asset:img/keyboard-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A remote desktop in a Hopkeel tab with a note under its toolbar: keys typed in the desktop go to the remote, and Esc twice gives them back to Hopkeel.">
+        </picture>
+        <figcaption>Keys go to the remote desktop, even the Windows key and Alt+Tab where your system lets Hopkeel ask for them. On Linux some desktops, GNOME among them, may keep those.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="asset:img/clipboard-800.webp 800w, asset:img/clipboard-1400.webp 1400w" sizes="(min-width: 64rem) 35rem, 94vw">
+          <img src="asset:img/clipboard-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The remote desktop’s clipboard panel, synced both ways, showing the remote clipboard’s text with Copy to this computer and Send text buttons.">
+        </picture>
+        <figcaption>Copy text across in either direction, as the server allows.</figcaption>
+      </figure>
     </div>
   </section>
 
