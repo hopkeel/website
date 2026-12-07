@@ -632,7 +632,7 @@ h1 {
 
 /* The Hosts screenshot sits across the edge between the dark hero and the light page. */
 .shot-hero {
-  background: linear-gradient(var(--ground) 58%, var(--mist) 58%);
+  background: var(--ground);
 }
 .shot-hero picture {
   display: block;
@@ -1060,13 +1060,14 @@ h3 {
   0% { transform: perspective(1600px) translateY(16%) rotateX(24deg) scale(0.9); }
   20%, 100% { transform: none; }
 }
+/* Text never overlaps its neighbour's: it leaves by 88% and arrives from 12%, the middle of the shared stretch. */
 @keyframes s-text {
-  0% { transform: translateY(2.5rem); }
-  20%, 80% { transform: none; }
-  100% { transform: translateY(-2.5rem); }
+  0%, 12% { opacity: 0; transform: translateY(2.5rem); }
+  20%, 80% { opacity: 1; transform: none; }
+  88%, 100% { opacity: 0; transform: translateY(-2.5rem); }
 }
-@keyframes s-text-out { 0%, 80% { transform: none; } 100% { transform: translateY(-2.5rem); } }
-@keyframes s-text-in { 0% { transform: translateY(2.5rem); } 20%, 100% { transform: none; } }
+@keyframes s-text-out { 0%, 80% { opacity: 1; transform: none; } 88%, 100% { opacity: 0; transform: translateY(-2.5rem); } }
+@keyframes s-text-in { 0%, 12% { opacity: 0; transform: translateY(2.5rem); } 20%, 100% { opacity: 1; transform: none; } }
 
 @keyframes s-dot {
   from, to {
