@@ -302,33 +302,6 @@ h1 {
   color: var(--text-d);
 }
 
-/* Pauses the looping background. Only shown when there is motion to pause. */
-.motion-toggle {
-  display: none;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 44px;
-  margin-top: 0.25rem;
-  color: var(--dim-d);
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-.motion-toggle input {
-  width: 1.1rem;
-  height: 1.1rem;
-  margin: 0;
-  accent-color: var(--signal);
-  cursor: pointer;
-}
-.motion-toggle:hover {
-  color: var(--text-d);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .motion-toggle {
-    display: inline-flex;
-  }
-}
-
 .platforms {
   margin-top: 1.25rem;
   color: var(--dim-d);
@@ -502,8 +475,7 @@ h1 {
 }
 
 /* The timeline (seconds): link 1 draws 0.3 to 1.2, bastion-eu authenticates to 2.0 and connects; link 2 draws 2.1
-   to 3.0, prod-db authenticates to 3.8 and connects, then the route holds. The background keeps moving; because it
-   runs past five seconds, the hero has a control that pauses it (CSS only, no script). */
+   to 3.0, prod-db authenticates to 3.8 and connects, then the route holds. The background keeps moving. */
 @media (prefers-reduced-motion: no-preference) {
   .route .l1 .draw:not(.glow) {
     animation: co-draw 0.9s var(--ease-out) 0.3s both;
@@ -552,7 +524,7 @@ h1 {
   .co-steps .s2 {
     animation: co-line 0.35s ease-out 3.8s both;
   }
-  /* The background loops, as it does in the app while connecting; the checkbox in the hero pauses it. */
+  /* The background loops, as it does in the app while connecting; reduced motion stops it. */
   .co-halo {
     animation: co-breathe 3.2s ease-in-out infinite;
   }
@@ -561,9 +533,6 @@ h1 {
   }
   .co-floor-lines {
     animation: co-flow 2s linear infinite;
-  }
-  .stage:has(.motion-toggle input:checked) .co-bg * {
-    animation-play-state: paused;
   }
 }
 @keyframes co-draw {
