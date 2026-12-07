@@ -689,36 +689,6 @@ h3 {
   line-height: 1.5;
 }
 
-/* Features: one row per feature, its screenshot beside it, sides alternating on wide screens. */
-.features-band {
-  padding-block: clamp(3.5rem, 8vw, 6.5rem);
-}
-.feature-list {
-  display: grid;
-  gap: clamp(3rem, 7vw, 5.5rem);
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-.feature {
-  display: grid;
-  gap: 1.25rem;
-  align-items: center;
-}
-.feature-text p {
-  margin: 0;
-  color: var(--dim);
-  max-width: 30rem;
-}
-.feature h3 {
-  font-size: clamp(1.35rem, 2.2vw, 1.6rem);
-  font-weight: 600;
-  margin-bottom: 0.6rem;
-}
-.feature img,
-.pair img {
-  border-radius: 10px;
-  box-shadow: 0 2px 6px rgba(14, 16, 19, 0.06), 0 18px 48px rgba(14, 16, 19, 0.07);
-}
-
 /* Screens side by side under a section, each with a caption: pairs, and the trio of sign-in steps. */
 .pair,
 .trio {
@@ -795,38 +765,258 @@ h3 {
   align-content: start;
 }
 
-/* Team vaults: the logo's line again, this time as the steps of setting one up. */
-.steps {
-  margin: 2.25rem 0 2rem;
+/* ---- Features: a route of stops, one slide per stop ---------------------------------------------- */
+
+.features-band {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  /* Lets the stops follow the slides' view timelines (where scroll-driven animation is supported). */
+  timeline-scope: --f-terminal, --f-files, --f-split, --f-tunnels, --f-snippets, --f-keychain;
+}
+
+/* The stops: the logo's line, a dot per feature, each a link to its slide. */
+.stops ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
   padding: 0;
   list-style: none;
 }
-.steps li {
-  position: relative;
-  padding: 0 0 1.75rem 2.5rem;
-}
-.steps li::before {
+.stops ol::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0.35rem;
-  width: 14px;
-  height: 14px;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  top: 21px;
+  height: 2px;
+  background: var(--teal);
+}
+.stops a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding-top: 14px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.stops a:hover {
+  color: var(--teal);
+}
+.stops .dot {
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: var(--teal);
+  box-shadow: 0 0 0 4px var(--mist);
+  transition: transform 150ms var(--ease-out);
 }
-.steps li:not(:last-child)::after {
+.stops a:hover .dot {
+  transform: scale(1.25);
+}
+
+/* The slides: a sideways track that snaps, the next slide peeking in. */
+.slides {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(64rem, 86vw);
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding: 1rem max(var(--gutter), calc((100vw - var(--page)) / 2)) 1.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(var(--gutter), calc((100vw - var(--page)) / 2));
+  scrollbar-color: var(--teal) transparent;
+}
+.slides:focus-visible {
+  outline-offset: -2px;
+}
+.slide {
+  display: grid;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--ground);
+  color: var(--text-d);
+  scroll-snap-align: start;
+  scroll-margin-top: 2rem;
+}
+.slide-shot img {
+  width: 100%;
+}
+.slide-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+.slide-text h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+.slide-text p {
+  color: var(--dim-d);
+  margin-bottom: 1.25rem;
+}
+.slide-next {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--signal);
+  font-weight: 500;
+}
+.slide-next:hover {
+  color: var(--text-d);
+}
+.slide :focus-visible {
+  outline-color: var(--focus-d);
+}
+
+/* Where supported: the stop you are at "connects" (hollow until its slide is in view, as in the app's route), and
+   slides turn in from the side in 3D as they pass. */
+@supports (animation-timeline: view()) {
+  #f-terminal { view-timeline: --f-terminal inline; }
+  #f-files { view-timeline: --f-files inline; }
+  #f-split { view-timeline: --f-split inline; }
+  #f-tunnels { view-timeline: --f-tunnels inline; }
+  #f-snippets { view-timeline: --f-snippets inline; }
+  #f-keychain { view-timeline: --f-keychain inline; }
+  .stops .dot {
+    animation: stop-on linear both;
+  }
+  .stops li:nth-child(1) .dot { animation-timeline: --f-terminal; }
+  .stops li:nth-child(2) .dot { animation-timeline: --f-files; }
+  .stops li:nth-child(3) .dot { animation-timeline: --f-split; }
+  .stops li:nth-child(4) .dot { animation-timeline: --f-tunnels; }
+  .stops li:nth-child(5) .dot { animation-timeline: --f-snippets; }
+  .stops li:nth-child(6) .dot { animation-timeline: --f-keychain; }
+  @media (prefers-reduced-motion: no-preference) {
+    .slide {
+      animation: slide-turn linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+@keyframes stop-on {
+  0%,
+  30%,
+  70%,
+  100% {
+    background: var(--mist);
+    box-shadow: inset 0 0 0 3px var(--teal), 0 0 0 4px var(--mist);
+  }
+  40%,
+  60% {
+    background: var(--teal);
+    box-shadow: 0 0 0 4px var(--mist), 0 0 0 7px rgba(15, 107, 98, 0.25);
+  }
+}
+@keyframes slide-turn {
+  0% {
+    transform: perspective(1400px) rotateY(-14deg) scale(0.94);
+  }
+  35%,
+  65% {
+    transform: none;
+  }
+  100% {
+    transform: perspective(1400px) rotateY(14deg) scale(0.94);
+  }
+}
+
+/* ---- Team vaults: one route down the page, a stop per step ------------------------------------- */
+
+.vaults {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+.route-steps {
+  position: relative;
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  padding: 0 0 0 2.75rem;
+  list-style: none;
+}
+/* The line runs from the first stop to the last. */
+.route-steps::before {
   content: "";
   position: absolute;
-  left: 6px;
-  top: 1.35rem;
-  bottom: 0.1rem;
+  left: 7px;
+  top: 0.6rem;
+  bottom: 0.6rem;
   width: 2px;
   background: var(--teal);
+  transform-origin: top;
 }
-.steps p {
+.route-steps li {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+}
+.route-steps li::before {
+  content: "";
+  position: absolute;
+  left: -2.75rem;
+  top: 0.3rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px var(--mist);
+}
+/* The destination: a larger stop, as in the app's route. */
+.route-steps li:last-child::before {
+  left: calc(-2.75rem - 3px);
+  width: 22px;
+  height: 22px;
+  top: 0.1rem;
+}
+.step-text p {
   margin: 0;
   color: var(--dim);
+  max-width: 30rem;
+}
+.step-text h3 {
+  font-size: clamp(1.3rem, 2vw, 1.5rem);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.step-shot img {
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(14, 16, 19, 0.06), 0 18px 48px rgba(14, 16, 19, 0.07);
+}
+.closing {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 16px;
+  background: var(--fill);
+}
+
+/* Where supported, the vault's route draws as you scroll down it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .route-steps::before {
+      animation: route-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 70%;
+    }
+  }
+}
+@keyframes route-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
 .facts {
@@ -994,18 +1184,20 @@ h3 {
 }
 
 @media (min-width: 64rem) {
-  .feature {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 4rem;
-  }
-  .feature:nth-child(even) {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  }
-  .feature:nth-child(even) .feature-text {
-    order: 2;
-  }
   .trio {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .slide {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .slide-shot {
+    align-self: center;
+  }
+  .route-steps li,
+  .closing {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 3rem;
+    align-items: start;
   }
   .pair {
     grid-template-columns: 1fr 1fr;
@@ -1041,15 +1233,6 @@ h3 {
   .facts {
     grid-template-columns: repeat(3, 1fr);
   }
-  /* Alternate sides, so the page doesn't read as one long left column. */
-  .vaults > .text {
-    order: 2;
-  }
-  .vaults > .shots {
-    order: 1;
-    position: sticky;
-    top: 2rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1060,5 +1243,12 @@ h3 {
   *::before,
   *::after {
     transition-duration: 0ms !important;
+  }
+}
+
+/* Six stop labels share a phone's width: the meta size keeps "Tunnels" and "Snippets" apart. */
+@media (max-width: 29.99rem) {
+  .stops a {
+    font-size: 0.75rem;
   }
 }

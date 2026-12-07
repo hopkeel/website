@@ -106,74 +106,105 @@
 </div>
 
 <main id="main">
-  <section class="wrap features-band" id="features" aria-labelledby="features-h">
-    <div class="text">
-      <h2 id="features-h">Everything you do on a server</h2>
-      <p>One window for the terminal, the files and the tunnels of every host you reach, however many bastions stand in the way.</p>
+  <section class="features-band" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="text">
+        <h2 id="features-h">Everything you do on a server</h2>
+        <p>One window for the terminal, the files and the tunnels of every host you reach, however many bastions stand in the way. Follow the route, one stop per feature.</p>
+      </div>
+      <nav class="stops" aria-label="Features">
+        <ol>
+          <li><a href="#f-terminal"><span class="dot" aria-hidden="true"></span>Terminal</a></li>
+          <li><a href="#f-files"><span class="dot" aria-hidden="true"></span>Files</a></li>
+          <li><a href="#f-split"><span class="dot" aria-hidden="true"></span>Panes</a></li>
+          <li><a href="#f-tunnels"><span class="dot" aria-hidden="true"></span>Tunnels</a></li>
+          <li><a href="#f-snippets"><span class="dot" aria-hidden="true"></span>Snippets</a></li>
+          <li><a href="#f-keychain"><span class="dot" aria-hidden="true"></span>Keys</a></li>
+        </ol>
+      </nav>
     </div>
-    <div class="feature-list">
-      <div class="feature">
-        <div class="feature-text">
-          <h3>Terminal and jump hosts</h3>
+    <div class="slides" tabindex="0" role="region" aria-label="Features, one slide each. Scroll sideways or use the stops above.">
+      <article class="slide" id="f-terminal" aria-labelledby="f-terminal-h">
+        <div class="slide-shot">
+          <picture>
+            <source type="image/webp" srcset="asset:img/terminal-800.webp 800w, asset:img/terminal-1400.webp 1400w" sizes="(min-width: 64rem) 42rem, 86vw">
+            <img src="asset:img/terminal-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A terminal session on prod-db, with a side rail showing the host, the login, a three-hop route through bastion-eu and db-jump, and disk and memory use.">
+          </picture>
+        </div>
+        <div class="slide-text">
+          <h3 id="f-terminal-h">Terminal and jump hosts</h3>
           <p>Chain through any number of bastions. Each hop’s host key is checked before the next is contacted, and the side rail shows the route, the login and the host. Tabs, search, themes and a command palette, commands that run on connect, saved session output, highlighted keywords, and a notice when a long command finishes.</p>
+          <a class="slide-next" href="#f-files">Next: Files over SFTP</a>
         </div>
-        <picture>
-          <source type="image/webp" srcset="asset:img/terminal-800.webp 800w, asset:img/terminal-1400.webp 1400w" sizes="(min-width: 64rem) 44rem, 94vw">
-          <img src="asset:img/terminal-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A terminal session on prod-db, with a side rail showing the host, the login, a three-hop route through bastion-eu and db-jump, and disk and memory use.">
-        </picture>
-      </div>
-      <div class="feature">
-        <div class="feature-text">
-          <h3>Files over SFTP</h3>
+      </article>
+      <article class="slide" id="f-files" aria-labelledby="f-files-h">
+        <div class="slide-shot">
+          <picture>
+            <source type="image/webp" srcset="asset:img/files-800.webp 800w, asset:img/files-1400.webp 1400w" sizes="(min-width: 64rem) 42rem, 86vw">
+            <img src="asset:img/files-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The terminal beside a Files pane browsing /srv/app/releases over SFTP, with a list of uploads and downloads in progress, one paused and one refused for permissions.">
+          </picture>
+        </div>
+        <div class="slide-text">
+          <h3 id="f-files-h">Files over SFTP</h3>
           <p>Browse the host beside its terminal. Uploads and downloads resume, and a name clash asks before anything is overwritten. Open a remote file in your own editor, and saving sends it back.</p>
+          <a class="slide-next" href="#f-split">Next: Split panes</a>
         </div>
-        <picture>
-          <source type="image/webp" srcset="asset:img/files-800.webp 800w, asset:img/files-1400.webp 1400w" sizes="(min-width: 64rem) 44rem, 94vw">
-          <img src="asset:img/files-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The terminal beside a Files pane browsing /srv/app/releases over SFTP, with a list of uploads and downloads in progress, one paused and one refused for permissions.">
-        </picture>
-      </div>
-      <div class="feature">
-        <div class="feature-text">
-          <h3>Split panes</h3>
+      </article>
+      <article class="slide" id="f-split" aria-labelledby="f-split-h">
+        <div class="slide-shot">
+          <picture>
+            <source type="image/webp" srcset="asset:img/split-800.webp 800w, asset:img/split-1400.webp 1400w" sizes="(min-width: 64rem) 42rem, 86vw">
+            <img src="asset:img/split-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A tab split into three terminal panes, two of them outlined because typing is broadcast to both, with a bar saying typing goes to 2 panes and a Stop link.">
+          </picture>
+        </div>
+        <div class="slide-text">
+          <h3 id="f-split-h">Split panes</h3>
           <p>Split a tab into panes, and type into several at once. Hopkeel marks every pane that receives your typing, so you always know where a command goes.</p>
+          <a class="slide-next" href="#f-tunnels">Next: Tunnels</a>
         </div>
-        <picture>
-          <source type="image/webp" srcset="asset:img/split-800.webp 800w, asset:img/split-1400.webp 1400w" sizes="(min-width: 64rem) 44rem, 94vw">
-          <img src="asset:img/split-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A tab split into three terminal panes, two of them outlined because typing is broadcast to both, with a bar saying typing goes to 2 panes and a Stop link.">
-        </picture>
-      </div>
-      <div class="feature">
-        <div class="feature-text">
-          <h3>Tunnels</h3>
+      </article>
+      <article class="slide" id="f-tunnels" aria-labelledby="f-tunnels-h">
+        <div class="slide-shot">
+          <picture>
+            <source type="image/webp" srcset="asset:img/tunnels-800.webp 800w, asset:img/tunnels-1400.webp 1400w" sizes="(min-width: 64rem) 42rem, 86vw">
+            <img src="asset:img/tunnels-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The Tunnels tab: a local tunnel to Postgres that is up with its traffic, a remote tunnel the server refused because the port is in use, and a stopped SOCKS tunnel, each through bastion-eu and db-jump.">
+          </picture>
+        </div>
+        <div class="slide-text">
+          <h3 id="f-tunnels-h">Tunnels</h3>
           <p>Local, remote and SOCKS tunnels, saved per host, with live status and traffic. Starting one connects its host in the background, no terminal tab needed.</p>
+          <a class="slide-next" href="#f-snippets">Next: Snippets</a>
         </div>
-        <picture>
-          <source type="image/webp" srcset="asset:img/tunnels-800.webp 800w, asset:img/tunnels-1400.webp 1400w" sizes="(min-width: 64rem) 44rem, 94vw">
-          <img src="asset:img/tunnels-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The Tunnels tab: a local tunnel to Postgres that is up with its traffic, a remote tunnel the server refused because the port is in use, and a stopped SOCKS tunnel, each through bastion-eu and db-jump.">
-        </picture>
-      </div>
-      <div class="feature">
-        <div class="feature-text">
-          <h3>Snippets</h3>
+      </article>
+      <article class="slide" id="f-snippets" aria-labelledby="f-snippets-h">
+        <div class="slide-shot">
+          <picture>
+            <source type="image/webp" srcset="asset:img/snippets-800.webp 800w, asset:img/snippets-1400.webp 1400w" sizes="(min-width: 64rem) 42rem, 86vw">
+            <img src="asset:img/snippets-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A command run on four hosts: one still running, one finished with exit 0, one whose connection was refused, and one that exited with code 3, with buttons to re-run the failed ones.">
+          </picture>
+        </div>
+        <div class="slide-text">
+          <h3 id="f-snippets-h">Snippets</h3>
           <p>Saved commands with fill-in fields. Run one on several hosts after a confirm, and watch each host’s result come in.</p>
+          <a class="slide-next" href="#f-keychain">Next: Keychain</a>
         </div>
-        <picture>
-          <source type="image/webp" srcset="asset:img/snippets-800.webp 800w, asset:img/snippets-1400.webp 1400w" sizes="(min-width: 64rem) 44rem, 94vw">
-          <img src="asset:img/snippets-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A command run on four hosts: one still running, one finished with exit 0, one whose connection was refused, and one that exited with code 3, with buttons to re-run the failed ones.">
-        </picture>
-      </div>
-      <div class="feature">
-        <div class="feature-text">
-          <h3>Keychain</h3>
+      </article>
+      <article class="slide" id="f-keychain" aria-labelledby="f-keychain-h">
+        <div class="slide-shot">
+          <picture>
+            <source type="image/webp" srcset="asset:img/keychain-800.webp 800w, asset:img/keychain-1400.webp 1400w" sizes="(min-width: 64rem) 42rem, 86vw">
+            <img src="asset:img/keychain-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The Keychain’s Keys tab: two keys with their fingerprints, protection, the identities that use them and their age, and a menu on ops-2024 offering Rotate and Change passphrase, beside an Install on hosts button.">
+          </picture>
+        </div>
+        <div class="slide-text">
+          <h3 id="f-keychain-h">Keychain</h3>
           <p>Generate SSH keys or import them from <code>~/.ssh</code> and files, install a public key on your hosts, and rotate a key across every host that uses it. Private keys stay encrypted in the vault; only the public key can be copied.</p>
+          <a class="slide-next" href="#f-terminal">Back to the first: Terminal and jump hosts</a>
         </div>
-        <picture>
-          <source type="image/webp" srcset="asset:img/keychain-800.webp 800w, asset:img/keychain-1400.webp 1400w" sizes="(min-width: 64rem) 44rem, 94vw">
-          <img src="asset:img/keychain-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="The Keychain’s Keys tab: two keys with their fingerprints, protection, the identities that use them and their age, and a menu on ops-2024 offering Rotate and Change passphrase, beside an Install on hosts button.">
-        </picture>
-      </div>
+      </article>
     </div>
-    <div class="also">
+    <div class="wrap">
+      <div class="also">
       <h3>Also in this release</h3>
       <ul>
         <li>Sign in with a password, an SSH key (OpenSSH, PEM or PKCS#8), the SSH agent, or keyboard-interactive with one-time codes filled in from the vault.</li>
@@ -183,6 +214,7 @@
         <li>Copy or move hosts between vaults, and show several vaults side by side.</li>
         <li>Import from <code>~/.ssh/config</code>, and export back to an <code>ssh_config</code> file.</li>
       </ul>
+    </div>
     </div>
   </section>
 
@@ -208,40 +240,72 @@
     </div>
   </section>
 
-  <section class="band wrap vaults" id="vaults" aria-labelledby="vaults-h">
+  <section class="wrap vaults" id="vaults" aria-labelledby="vaults-h">
     <div class="text">
       <h2 id="vaults-h">A vault your team shares through git</h2>
-      <p>A team vault is a git repository that holds the team’s hosts, identities and keys. Hopkeel sends and fetches changes in the background. There is nothing else to run.</p>
-      <ol class="steps">
-        <li><h3>Give the vault a git address</h3><p>Any git server you can reach over SSH or HTTPS.</p></li>
-        <li><h3>Invite people and pair their devices</h3><p>Admins add and remove people. Every member can see and change everything in the vault. A lost laptop can be revoked without removing its owner.</p></li>
-        <li><h3>Every change is signed</h3><p>Each change carries the signature of the device that made it, so you can see who changed which host, and how.</p></li>
-        <li><h3>Changes from outside are refused</h3><p>A change signed by no one in the team is not accepted, and Hopkeel tells you why.</p></li>
-      </ol>
-      <p>When two people edit the same host, you settle it field by field. You can also review incoming changes in a personal vault before you accept them.</p>
+      <p>A team vault is a git repository that holds the team’s hosts, identities and keys. There is nothing else to run: no Hopkeel server, no account.</p>
     </div>
-    <div class="shots">
-      <picture>
-        <source type="image/webp" srcset="asset:img/team-vault-800.webp 800w, asset:img/team-vault-1400.webp 1400w" sizes="(min-width: 64rem) 38rem, 94vw">
-        <img src="asset:img/team-vault-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A team vault’s activity: synced changes, each marked Verified, one changing three production hosts with two changes flagged as security-relevant and a View diff button on each.">
-      </picture>
-    </div>
-  
-    <div class="pair">
-      <figure>
+    <ol class="route-steps">
+      <li>
+        <div class="step-text">
+          <h3>Give the vault a git address</h3>
+          <p>Any git server you can reach over SSH or HTTPS. Hopkeel sends and fetches changes in the background, and sign-in to the remote can use your SSH agent or a key from the Keychain.</p>
+        </div>
+        <div class="step-shot">
+          <picture>
+            <source type="image/webp" srcset="asset:img/vault-remote-800.webp 800w, asset:img/vault-remote-1400.webp 1400w" sizes="(min-width: 64rem) 40rem, 86vw">
+            <img src="asset:img/vault-remote-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="Adding a remote to a vault: a sync address over SSH, sign-in with the SSH agent, the first send of 6 hosts and 4 sealed secrets, and a note that host names, addresses and folders are stored as plain text while secrets are encrypted.">
+          </picture>
+        </div>
+      </li>
+      <li>
+        <div class="step-text">
+          <h3>Invite people and pair their devices</h3>
+          <p>Admins add and remove people. Every member can see and change everything in the vault. Each device is paired on its own, so a lost laptop can be revoked without removing its owner.</p>
+        </div>
+        <div class="step-shot">
+          <picture>
+            <source type="image/webp" srcset="asset:img/vault-invite-800.webp 800w, asset:img/vault-invite-1400.webp 1400w" sizes="(min-width: 64rem) 40rem, 86vw">
+            <img src="asset:img/vault-invite-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="Members and access for the Platform team vault: two admins with two devices each, a note on who can see what, and an Invite person panel asking who the invite is for.">
+          </picture>
+        </div>
+      </li>
+      <li>
+        <div class="step-text">
+          <h3>Every change is signed</h3>
+          <p>Each change carries the signature of the device that made it, so the history says who changed which host, and how. Security-relevant changes are flagged.</p>
+        </div>
+        <div class="step-shot">
+          <picture>
+            <source type="image/webp" srcset="asset:img/team-vault-800.webp 800w, asset:img/team-vault-1400.webp 1400w" sizes="(min-width: 64rem) 40rem, 86vw">
+            <img src="asset:img/team-vault-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A team vault’s activity: synced changes, each marked Verified, one changing three production hosts with two changes flagged as security-relevant and a View diff button on each.">
+          </picture>
+        </div>
+      </li>
+      <li>
+        <div class="step-text">
+          <h3>Changes from outside are refused</h3>
+          <p>A change signed by no one in the team is held back, and Hopkeel shows exactly what it would change and why it was refused.</p>
+        </div>
+        <div class="step-shot">
+          <picture>
+            <source type="image/webp" srcset="asset:img/refused-800.webp 800w, asset:img/refused-1400.webp 1400w" sizes="(min-width: 64rem) 40rem, 86vw">
+            <img src="asset:img/refused-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A change marked Unverified: merged on the sync server, not signed by a member. A table compares the trusted and incoming values of prod/api-1, the changed address and jump route flagged security-relevant, above the file diff.">
+          </picture>
+        </div>
+      </li>
+    </ol>
+    <div class="closing">
+      <div class="step-text">
+        <h3>And when two people change the same host</h3>
+        <p>Fields that don’t clash merge on their own. For the rest you pick mine, theirs or an edit, field by field, and nothing syncs for that host until you do. You can also review incoming changes in a personal vault before you accept them.</p>
+      </div>
+      <div class="step-shot">
         <picture>
-          <source type="image/webp" srcset="asset:img/refused-800.webp 800w, asset:img/refused-1400.webp 1400w" sizes="(min-width: 64rem) 35rem, 94vw">
-          <img src="asset:img/refused-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="A change in the vault’s history marked Unverified: merged on the sync server, not signed by a member. A table compares the trusted and incoming values of prod/api-1, the changed address and jump route flagged security-relevant, above the file diff.">
-        </picture>
-        <figcaption>A change no member signed is held back, with exactly what it would change.</figcaption>
-      </figure>
-      <figure>
-        <picture>
-          <source type="image/webp" srcset="asset:img/conflict-800.webp 800w, asset:img/conflict-1400.webp 1400w" sizes="(min-width: 64rem) 35rem, 94vw">
-          <img src="asset:img/conflict-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="Resolving a conflict on db-1: three fields merged on their own, and the address, jump route and password each offer Mine, Theirs or Edit.">
-        </picture>
-        <figcaption>When two people change the same host, you pick mine or theirs, field by field.</figcaption>
-      </figure>
+            <source type="image/webp" srcset="asset:img/conflict-800.webp 800w, asset:img/conflict-1400.webp 1400w" sizes="(min-width: 64rem) 40rem, 86vw">
+            <img src="asset:img/conflict-1400.png" width="1400" height="820" loading="lazy" decoding="async" alt="Resolving a conflict on db-1: three fields merged on their own, and the address, jump route and password each offer Mine, Theirs or Edit.">
+          </picture>
+      </div>
     </div>
   </section>
 
