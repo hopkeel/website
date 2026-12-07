@@ -1003,6 +1003,31 @@ h3 {
       align-self: stretch;
       align-items: center;
     }
+    /* The pinned stage uses the whole screen, not the reading width: the screenshot is the scene. */
+    .scene-inner.wrap {
+      max-width: min(112rem, 100%);
+      padding-inline: clamp(1.5rem, 3vw, 3.5rem);
+    }
+    .scene {
+      grid-template-columns: minmax(16rem, 1fr) minmax(0, 3.4fr);
+      gap: clamp(2rem, 3vw, 3.5rem);
+    }
+    /* Text grows with the screen, so it keeps its weight beside a large screenshot. */
+    .scene-text h3 {
+      font-size: clamp(1.75rem, 2.1vw, 2.75rem);
+    }
+    .scene-text p {
+      font-size: clamp(1.0625rem, 1.05vw, 1.3125rem);
+    }
+    .scene-stops a {
+      font-size: clamp(0.9375rem, 0.9vw, 1.125rem);
+    }
+    /* Never taller than the stage: the width follows the screenshots' 1400x820 shape. */
+    .scene-shot {
+      width: 100%;
+      max-width: calc((100svh - 4rem) * 1400 / 820);
+      justify-self: center;
+    }
   }
 
   /* Motion: screens rise off the floor in 3D and tip away; text rises with them. Reduced motion keeps the fade. */
