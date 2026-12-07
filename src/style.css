@@ -444,7 +444,7 @@ h1 {
     linear-gradient(90deg, rgba(94, 234, 212, 0.22) 1px, transparent 1px);
   background-size: 40px 40px;
   background-position: center top;
-  mask-image: radial-gradient(circle 160px at var(--mx, -999px) var(--my, -999px), #000, rgba(0, 0, 0, 0.25) 40%, transparent);
+  mask-image: radial-gradient(circle 120px at var(--mx, -999px) var(--my, -999px), #000, rgba(0, 0, 0, 0.25) 40%, transparent);
   opacity: 0;
   transition: opacity 300ms var(--ease-out);
 }
@@ -454,7 +454,7 @@ h1 {
 }
 /* In the hero the glow keeps to the flat grid: it fades out where the grid does, before the moving floor. */
 .co-bg > .grid-glow {
-  mask-image: radial-gradient(circle 160px at var(--mx, -999px) var(--my, -999px), #000, rgba(0, 0, 0, 0.25) 40%, transparent),
+  mask-image: radial-gradient(circle 120px at var(--mx, -999px) var(--my, -999px), #000, rgba(0, 0, 0, 0.25) 40%, transparent),
     linear-gradient(#000, rgba(0, 0, 0, 0.5) 35%, transparent 60%);
   mask-composite: intersect;
 }

@@ -17,15 +17,18 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(paint);
   };
-  for (const host of hosts) {
-    host.addEventListener("pointerenter", () => host.classList.add("glow-on"));
-    host.addEventListener("pointerleave", () => host.classList.remove("glow-on"));
-  }
+  // Content the glow must not sit behind: it lights only open background.
+  const CONTENT = ".top, .hero-text, .route, .scene-text, .scene-shot, .scene-stops";
   addEventListener("pointermove", (e) => {
     x = e.clientX;
     y = e.clientY;
+    const overContent = e.target.closest(CONTENT);
+    for (const host of hosts) host.classList.toggle("glow-on", host.contains(e.target) && !overContent);
     schedule();
   }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => {
+    for (const host of hosts) host.classList.remove("glow-on");
+  });
   // The page moves under a still pointer when it scrolls.
   addEventListener("scroll", schedule, { passive: true });
 }
