@@ -70,7 +70,7 @@ def og_image():
     d.text((72, 200), "SSH for teams,\nkept in your own git.", font=head, fill=TEXT, spacing=10)
     d.text(
         (72, 420),
-        "An open-source desktop SSH client with end-to-end\nencrypted team vaults. Linux, macOS and Windows.",
+        "An open-source desktop SSH client. Team vaults sync\nthrough your git; passwords and keys are end-to-end\nencrypted. For Linux, macOS and Windows.",
         font=body,
         fill=DIM,
         spacing=12,

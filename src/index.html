@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hopkeel: SSH for teams, kept in your own git</title>
-<meta name="description" content="Hopkeel is an open-source desktop SSH client for Linux, macOS and Windows. Hosts and keys live in an end-to-end encrypted vault that syncs through a git remote you choose. No account, no Hopkeel server.">
+<meta name="description" content="Hopkeel is an open-source desktop SSH client for Linux, macOS and Windows. Hosts and keys live in a vault that syncs through a git remote you choose, and passwords and private keys are end-to-end encrypted. No account, no Hopkeel server.">
 {{head}}
 </head>
 <body>
@@ -36,7 +36,7 @@
   <div class="hero wrap">
     <div class="hero-text">
       <h1 id="pitch">SSH for teams, kept in&nbsp;your own&nbsp;git.</h1>
-      <p class="lede">Hopkeel is an open-source desktop SSH client. Your hosts and keys live in a vault that syncs through a git remote you choose, with passwords and private keys encrypted on your device. No account, no Hopkeel server, and it works offline.</p>
+      <p class="lede">Hopkeel is an open-source desktop SSH client. Your hosts and keys live in a vault that syncs through a git remote you choose, with passwords and private keys end-to-end encrypted. No account, no Hopkeel server, and it works offline.</p>
       <p class="actions">
         <a class="button" href="#download">Download {{version}}</a>
         <a class="button quiet" href="https://github.com/hopkeel/hopkeel">Source on GitHub</a>
@@ -50,17 +50,17 @@
         <path class="line" pathLength="1" d="M70 410 L300 230 L530 110"/>
         <g class="hop h1">
           <circle cx="70" cy="410" r="14"/>
-          <text x="98" y="417">this laptop</text>
+          <text x="100" y="420">this laptop</text>
         </g>
         <g class="hop h2">
           <circle class="hollow" cx="300" cy="230" r="14"/>
-          <text x="328" y="237">bastion-eu</text>
-          <text class="note" x="328" y="264">host key verified</text>
+          <text x="330" y="239">bastion-eu</text>
+          <text class="note" x="330" y="270">host key verified</text>
         </g>
         <g class="hop h3">
           <circle cx="530" cy="110" r="14"/>
-          <text class="end" x="544" y="54">prod-db</text>
-          <text class="note end" x="544" y="82">host key verified</text>
+          <text class="end" x="546" y="46">prod-db</text>
+          <text class="note end" x="546" y="80">host key verified</text>
         </g>
       </svg>
     </figure>
@@ -106,12 +106,12 @@
       <h2 id="vaults-h">A vault your team shares through git</h2>
       <p>A team vault is a git repository that holds the team’s hosts, identities and keys. Hopkeel sends and fetches changes in the background. There is nothing else to run.</p>
       <ol class="steps">
-        <li><h3>Give the vault a git address</h3><p>Any git server you can reach over SSH or HTTPS. Yours, your company’s, or a hosted one.</p></li>
+        <li><h3>Give the vault a git address</h3><p>Any git server you can reach over SSH or HTTPS.</p></li>
         <li><h3>Invite people and pair their devices</h3><p>Admins add and remove people. Every member can see and change everything in the vault. A lost laptop can be revoked without removing its owner.</p></li>
         <li><h3>Every change is signed</h3><p>Each change carries the signature of the device that made it, so you can see who changed which host, and how.</p></li>
         <li><h3>Changes from outside are refused</h3><p>A change signed by no one in the team is not accepted, and Hopkeel tells you why.</p></li>
       </ol>
-      <p>When two people edit the same host, you settle it field by field. Incoming changes can wait in your personal vault until you accept them.</p>
+      <p>When two people edit the same host, you settle it field by field. You can also review incoming changes in a personal vault before you accept them.</p>
     </div>
     <div class="shots">
       <picture>

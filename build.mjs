@@ -62,14 +62,15 @@ writeFileSync(join(OUT, "assets", cssName), css);
 
 const title = "Hopkeel: SSH for teams, kept in your own git";
 const desc =
-  "An open-source desktop SSH client for Linux, macOS and Windows, with end-to-end encrypted team vaults that sync through your own git remote.";
-const head = `<link rel="stylesheet" href="/assets/${cssName}">
+  "An open-source desktop SSH client for Linux, macOS and Windows. Team vaults sync through your own git remote, and passwords and keys are end-to-end encrypted.";
+const base = `<link rel="stylesheet" href="/assets/${cssName}">
 <link rel="preload" href="${assets.get("asset:fonts/space-grotesk-latin-600-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0e1013">
-<link rel="canonical" href="${SITE}/">
+<meta name="theme-color" content="#0e1013">`;
+// Only the home page is canonical and shareable; the 404 is noindex and gets the basics alone.
+const share = `<link rel="canonical" href="${SITE}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hopkeel">
 <meta property="og:url" content="${SITE}/">
@@ -84,12 +85,13 @@ const head = `<link rel="stylesheet" href="/assets/${cssName}">
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${SITE}/og.png">`;
 
-const vars = { head, version: VERSION, dl: DL, ...Object.fromEntries(Object.entries(FILES).map(([k, v]) => [`f.${k}`, v])) };
+const vars = { version: VERSION, dl: DL, ...Object.fromEntries(Object.entries(FILES).map(([k, v]) => [`f.${k}`, v])) };
 
 for (const page of ["index.html", "404.html"]) {
+  const pageVars = { ...vars, head: page === "index.html" ? `${base}\n${share}` : base };
   let html = readFileSync(join(SRC, page), "utf8").replace(/\{\{([\w.]+)\}\}/g, (m, k) => {
-    if (!(k in vars)) throw new Error(`${page}: unknown placeholder ${m}`);
-    return vars[k];
+    if (!(k in pageVars)) throw new Error(`${page}: unknown placeholder ${m}`);
+    return pageVars[k];
   });
   html = resolveAssets(html, page);
   // The CSP allows no inline script or style (src/_headers); fail the build rather than ship a page it blocks.
