@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hopkeel: SSH for teams, kept in your own git</title>
+<meta name="description" content="Hopkeel is an open-source desktop SSH client for Linux, macOS and Windows. Hosts and keys live in an end-to-end encrypted vault that syncs through a git remote you choose. No account, no Hopkeel server.">
+<link rel="stylesheet" href="/assets/style.d22bd20ef3.css">
+<link rel="preload" href="/assets/space-grotesk-latin-600-normal.685bbbf69f.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0e1013">
+<link rel="canonical" href="https://hopkeel.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hopkeel">
+<meta property="og:url" content="https://hopkeel.dev/">
+<meta property="og:title" content="Hopkeel: SSH for teams, kept in your own git">
+<meta property="og:description" content="An open-source desktop SSH client for Linux, macOS and Windows, with end-to-end encrypted team vaults that sync through your own git remote.">
+<meta property="og:image" content="https://hopkeel.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Hopkeel logo and the words: SSH for teams, kept in your own git.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hopkeel: SSH for teams, kept in your own git">
+<meta name="twitter:description" content="An open-source desktop SSH client for Linux, macOS and Windows, with end-to-end encrypted team vaults that sync through your own git remote.">
+<meta name="twitter:image" content="https://hopkeel.dev/og.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="dark">
+  <header class="top wrap">
+    <a class="brand" href="/" aria-label="Hopkeel home">
+      <svg class="mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M3 15 L10 9 L17 5"/>
+        <circle cx="3" cy="15" r="2.3"/>
+        <circle class="hollow" cx="10" cy="9" r="2.3"/>
+        <circle cx="17" cy="5" r="2.3"/>
+      </svg>
+      <span translate="no">Hopkeel</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#vaults">Team vaults</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#download">Download</a></li>
+        <li><a href="https://github.com/hopkeel/hopkeel">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="intro" aria-labelledby="pitch">
+  <div class="hero wrap">
+    <div class="hero-text">
+      <h1 id="pitch">SSH for teams, kept in&nbsp;your own&nbsp;git.</h1>
+      <p class="lede">Hopkeel is an open-source desktop SSH client. Your hosts and keys live in a vault that syncs through a git remote you choose, with passwords and private keys encrypted on your device. No account, no Hopkeel server, and it works offline.</p>
+      <p class="actions">
+        <a class="button" href="#download">Download 0.1.0</a>
+        <a class="button quiet" href="https://github.com/hopkeel/hopkeel">Source on GitHub</a>
+      </p>
+      <p class="platforms">For Linux, macOS and Windows. Open source under Apache-2.0.</p>
+    </div>
+
+    <figure class="route">
+      <svg viewBox="0 0 640 480" role="img" translate="no" aria-labelledby="route-title">
+        <title id="route-title">A jump route like the Hopkeel logo: from this laptop, through the bastion host bastion-eu, to the server prod-db. Each hop’s host key is verified before the next is contacted.</title>
+        <path class="line" pathLength="1" d="M70 410 L300 230 L530 110"/>
+        <g class="hop h1">
+          <circle cx="70" cy="410" r="14"/>
+          <text x="98" y="417">this laptop</text>
+        </g>
+        <g class="hop h2">
+          <circle class="hollow" cx="300" cy="230" r="14"/>
+          <text x="328" y="237">bastion-eu</text>
+          <text class="note" x="328" y="264">host key verified</text>
+        </g>
+        <g class="hop h3">
+          <circle cx="530" cy="110" r="14"/>
+          <text class="end" x="544" y="54">prod-db</text>
+          <text class="note end" x="544" y="82">host key verified</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+
+  <div class="shot-hero">
+    <picture class="wrap">
+      <source type="image/webp" srcset="/assets/hosts-800.8619d255f8.webp 800w, /assets/hosts-1400.06bbc64e65.webp 1400w" sizes="(min-width: 76rem) 72rem, 94vw">
+      <img src="/assets/hosts-1400.25aa9bb46c.png" width="1400" height="820" fetchpriority="high" alt="Hopkeel’s Hosts tab: a table of six hosts with their address, operating system and tags, and folders, views and team vaults in the sidebar.">
+    </picture>
+  </div>
+  </section>
+</div>
+
+<main id="main">
+  <section class="band wrap" id="features" aria-labelledby="features-h">
+    <div class="text">
+      <h2 id="features-h">Everything you do on a server</h2>
+      <p>One window for the terminal, the files and the tunnels of every host you reach, however many bastions stand in the way.</p>
+      <dl class="features">
+        <div><dt>Terminal and jump hosts</dt><dd>Chain through any number of bastions. Each hop’s host key is checked before the next is contacted. Tabs, search, themes and a command palette.</dd></div>
+        <div><dt>Files over SFTP</dt><dd>Browse the host beside its terminal. Uploads and downloads resume, and a name clash asks before anything is overwritten. Open a remote file in your own editor.</dd></div>
+        <div><dt>Tunnels</dt><dd>Local, remote and SOCKS tunnels, saved per host, with live status.</dd></div>
+        <div><dt>Snippets</dt><dd>Saved commands with fill-in fields. Run one on several hosts after a confirm.</dd></div>
+        <div><dt>Split panes</dt><dd>Split a tab into panes, and type into several at once.</dd></div>
+        <div><dt>Remote desktop <span class="beta">Beta</span></dt><dd>Open the RDP, VNC and SSH connections of an Apache Guacamole server you already run.</dd></div>
+      </dl>
+    </div>
+    <div class="shots">
+      <picture>
+        <source type="image/webp" srcset="/assets/terminal-800.084ad42bd4.webp 800w, /assets/terminal-1400.fdad22ed7c.webp 1400w" sizes="(min-width: 64rem) 38rem, 94vw">
+        <img src="/assets/terminal-1400.e4bbc12595.png" width="1400" height="820" loading="lazy" decoding="async" alt="A terminal session on prod-db, with a side rail showing the host, the login, a three-hop route through bastion-eu and db-jump, and disk and memory use.">
+      </picture>
+      <picture>
+        <source type="image/webp" srcset="/assets/files-800.ccf6871076.webp 800w, /assets/files-1400.c7e8c76f81.webp 1400w" sizes="(min-width: 64rem) 38rem, 94vw">
+        <img src="/assets/files-1400.6cae63b513.png" width="1400" height="820" loading="lazy" decoding="async" alt="The terminal beside a Files pane browsing /srv/app/releases over SFTP, with a list of uploads and downloads in progress, one paused and one refused for permissions.">
+      </picture>
+    </div>
+  </section>
+
+  <section class="band wrap vaults" id="vaults" aria-labelledby="vaults-h">
+    <div class="text">
+      <h2 id="vaults-h">A vault your team shares through git</h2>
+      <p>A team vault is a git repository that holds the team’s hosts, identities and keys. Hopkeel sends and fetches changes in the background. There is nothing else to run.</p>
+      <ol class="steps">
+        <li><h3>Give the vault a git address</h3><p>Any git server you can reach over SSH or HTTPS. Yours, your company’s, or a hosted one.</p></li>
+        <li><h3>Invite people and pair their devices</h3><p>Admins add and remove people. Every member can see and change everything in the vault. A lost laptop can be revoked without removing its owner.</p></li>
+        <li><h3>Every change is signed</h3><p>Each change carries the signature of the device that made it, so you can see who changed which host, and how.</p></li>
+        <li><h3>Changes from outside are refused</h3><p>A change signed by no one in the team is not accepted, and Hopkeel tells you why.</p></li>
+      </ol>
+      <p>When two people edit the same host, you settle it field by field. Incoming changes can wait in your personal vault until you accept them.</p>
+    </div>
+    <div class="shots">
+      <picture>
+        <source type="image/webp" srcset="/assets/team-vault-800.305d96a734.webp 800w, /assets/team-vault-1400.8413de6378.webp 1400w" sizes="(min-width: 64rem) 38rem, 94vw">
+        <img src="/assets/team-vault-1400.8f4d4471e8.png" width="1400" height="820" loading="lazy" decoding="async" alt="A team vault’s activity: synced changes, each marked Verified, one changing three production hosts with two changes flagged as security-relevant and a View diff button on each.">
+      </picture>
+    </div>
+  </section>
+
+  <section class="band wrap" id="security" aria-labelledby="security-h">
+    <div class="text wide">
+      <h2 id="security-h">Where your data goes</h2>
+      <ul class="facts">
+        <li><h3>Nowhere of ours</h3><p>There is no Hopkeel account and no Hopkeel server. You sync through a git server you choose, or not at all. Hopkeel works offline.</p></li>
+        <li><h3>Secrets are sealed on your device</h3><p>Passwords and private keys are encrypted with age before they are written, to your device’s key and to a printable recovery key. A git server only ever stores them sealed.</p></li>
+        <li><h3>Everything else is readable</h3><p>Hosts, folders and settings are small text files, one commit per change, so you can review any change with the git tools you already use.</p></li>
+        <li><h3>A forgotten passphrase isn’t the end</h3><p>Your device key is protected by your passphrase and never enters a repository. If you forget the passphrase, the recovery key resets it.</p></li>
+        <li><h3>Strict host keys</h3><p>An unknown host key is shown with its fingerprint before you trust it. A changed key blocks the connection. Your <code>known_hosts</code> file is honoured.</p></li>
+        <li><h3>Your existing setup comes along</h3><p>Import hosts from <code>~/.ssh/config</code>, and export them back to an <code>ssh_config</code> file whenever you like.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band wrap desk" id="remote-desktop" aria-labelledby="desk-h">
+    <div class="text">
+      <h2 id="desk-h">Remote desktop through Apache Guacamole <span class="beta">Beta</span></h2>
+      <p>If you already run an <a href="https://guacamole.apache.org/">Apache Guacamole</a> server, Hopkeel can sign in to it and open its RDP, VNC and SSH connections in tabs, in folders that mirror the server’s groups. Connections, credentials and permissions stay on that server.</p>
+      <p>Sign in with a password, a one-time code or single sign-on. The clipboard is shared as the server allows. It is new, so expect rough edges.</p>
+    </div>
+    <div class="shots">
+      <picture>
+        <source type="image/webp" srcset="/assets/remote-desktop-800.309462b43c.webp 800w, /assets/remote-desktop-1400.9cbb94fb7b.webp 1400w" sizes="(min-width: 64rem) 38rem, 94vw">
+        <img src="/assets/remote-desktop-1400.997c7c5c7f.png" width="1400" height="820" loading="lazy" decoding="async" alt="A Guacamole server’s connections in Hopkeel: folders such as Engineering and Studio, and RDP and SSH connections whose logins are held by the server.">
+      </picture>
+    </div>
+  </section>
+
+  <section class="band wrap" id="open-source" aria-labelledby="oss-h">
+    <div class="text">
+      <h2 id="oss-h">Open source, all of it</h2>
+      <p>Hopkeel is licensed under Apache-2.0. It is built with Tauri 2: a Rust core does the SSH, the cryptography and the git work, and a React interface sits on top.</p>
+      <p>Read the code, open an issue, or send a pull request on <a href="https://github.com/hopkeel/hopkeel">GitHub</a>. Commits are signed off under the Developer Certificate of Origin. Please report security problems privately, as the <a href="https://github.com/hopkeel/hopkeel/blob/main/SECURITY.md">security policy</a> describes.</p>
+    </div>
+  </section>
+</main>
+
+<div class="dark">
+  <section class="download wrap" id="download" aria-labelledby="download-h">
+    <h2 id="download-h">Download Hopkeel 0.1.0</h2>
+    <ul class="platforms-list">
+      <li>
+        <h3>Linux</h3>
+        <p class="files"><a href="https://github.com/hopkeel/hopkeel/releases/download/v0.1.0/Hopkeel_0.1.0_amd64.AppImage">AppImage</a> <a href="https://github.com/hopkeel/hopkeel/releases/download/v0.1.0/Hopkeel_0.1.0_amd64.deb">.deb</a> <a href="https://github.com/hopkeel/hopkeel/releases/download/v0.1.0/Hopkeel-0.1.0-1.x86_64.rpm">.rpm</a></p>
+        <p>x86-64. Needs WebKitGTK 4.1. This is where Hopkeel is developed and tested.</p>
+      </li>
+      <li>
+        <h3>macOS</h3>
+        <p class="files"><a href="https://github.com/hopkeel/hopkeel/releases/download/v0.1.0/Hopkeel_0.1.0_universal.dmg">.dmg</a></p>
+        <p>One universal build for Apple silicon and Intel.</p>
+      </li>
+      <li>
+        <h3>Windows</h3>
+        <p class="files"><a href="https://github.com/hopkeel/hopkeel/releases/download/v0.1.0/Hopkeel_0.1.0_x64-setup.exe">Installer (.exe)</a> <a href="https://github.com/hopkeel/hopkeel/releases/download/v0.1.0/Hopkeel_0.1.0_x64_en-US.msi">.msi</a></p>
+        <p>x64.</p>
+      </li>
+    </ul>
+    <div class="note">
+      <p>The macOS and Windows builds aren’t code-signed yet, so Gatekeeper and SmartScreen will warn the first time you open them. They have also had far less use than the Linux build: please report what you find. Check each file against <a href="https://github.com/hopkeel/hopkeel/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>, and see the <a href="https://github.com/hopkeel/hopkeel#install">install steps</a>.</p>
+    </div>
+    <p class="all"><a href="https://github.com/hopkeel/hopkeel/releases/latest">All files and release notes on GitHub</a></p>
+    <p class="next">This is the first release. More is on the way. <a href="https://github.com/hopkeel/hopkeel">Watch or star Hopkeel on GitHub</a> to hear about the next one.</p>
+  </section>
+
+  <footer class="foot wrap">
+    <p>Hopkeel is open source under the <a href="https://github.com/hopkeel/hopkeel/blob/main/LICENSE">Apache License 2.0</a>.</p>
+    <p><a href="https://github.com/hopkeel/hopkeel">GitHub</a> <a href="https://github.com/hopkeel/hopkeel/blob/main/SECURITY.md">Security policy</a> <a href="https://github.com/hopkeel/hopkeel/blob/main/CHANGELOG.md">Changelog</a></p>
+  </footer>
+</div>
+</body>
+</html>
