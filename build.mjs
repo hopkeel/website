@@ -15,7 +15,7 @@ const OUT = join(ROOT, "public");
 const SITE = "https://hopkeel.dev";
 
 // The release the download links point at. Asset names carry the version, so bump this with each release.
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const DL = `https://github.com/hopkeel/hopkeel/releases/download/v${VERSION}/`;
 const FILES = {
   appimage: `Hopkeel_${VERSION}_amd64.AppImage`,
