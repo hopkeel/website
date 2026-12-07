@@ -30,6 +30,8 @@ whenever `src/` changes.
 | Build output directory | `public` |
 | Environment variable | `NODE_VERSION` = `20` (or later) |
 
+Pages finds `functions/` at the repository root on its own; it needs no setting.
+
 The custom domain (hopkeel.dev) is set in the Cloudflare dashboard. There is no `CNAME` file.
 
 ## What's where
@@ -42,6 +44,7 @@ The custom domain (hopkeel.dev) is set in the Cloudflare dashboard. There is no 
 | `src/img/` | Screenshots as WebP and PNG, the favicon, touch icon and Open Graph image. Made by `tools/images.py`. |
 | `src/img/source/` | The app's original screenshots, from the app repo's `docs/images/`. |
 | `src/_headers`, `src/_redirects` | Security and cache headers; `/download` and `/source` redirects. |
+| `functions/download/[file].js` | A Pages Function: `/download/appimage` (and `deb`, `rpm`, `dmg`, `exe`, `msi`, `sha256sums`) redirects to that file in the latest GitHub release, reading the version from the release's `latest.json`. |
 | `build.mjs` | The build: content-hashes assets, fills in the pages, writes `public/`. |
 | `serve.mjs` | A local server that applies `_headers` the way Cloudflare Pages does. |
 | `tools/terminal-frames.mjs`, `tools/terminal-anim.py` | Remake the Terminal scene's animation (an animated WebP; reduced motion gets its last frame as a still). See the comment at the top of `terminal-frames.mjs`. |
@@ -61,8 +64,8 @@ The custom domain (hopkeel.dev) is set in the Cloudflare dashboard. There is no 
 
 ## Updating for a new release
 
-Change `VERSION` in `build.mjs`. The per-platform download links are built from it and from the release's
-file names. Check that those names haven't changed, then build and commit.
+Nothing to do: the download links always go to the latest release. If the release's file names change, update
+the names in `functions/download/[file].js`.
 
 ## Updating the screenshots
 
