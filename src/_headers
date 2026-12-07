@@ -1,0 +1,13 @@
+# Every response. HTML is cached briefly, so a deploy shows up within minutes.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: public, max-age=300, must-revalidate
+
+# Hashed names change with their content, so they can be kept for a year. The detach must come after
+# the rule above: a second Cache-Control would otherwise be comma-joined onto the first.
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
